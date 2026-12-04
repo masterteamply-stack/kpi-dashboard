@@ -1293,6 +1293,24 @@ try {
   localStorage.setItem('revenue_by_region', JSON.stringify(_revByRegion));
   localStorage.setItem('revenue_monthly_total', JSON.stringify(_revMonthly));
   localStorage.setItem('rev_data_ver', '2026-11-v09');
+  // ── _sharedConfigCache 로드 후 덮어쓰기 방지: DOMContentLoaded 후 패치 ──
+  // loadAllSharedConfig()가 Supabase 구버전을 캐시에 로드한 뒤 이 값으로 강제 교체
+  window._revInjectPatch = function() {
+    if (typeof _sharedConfigCache !== 'undefined') {
+      _sharedConfigCache['revenue_by_region'] = _revByRegion;
+      _sharedConfigCache['revenue_monthly_total'] = _revMonthly;
+      _sharedConfigCache['rev_inject_ver'] = '2026-11-v09';
+      localStorage.setItem('revenue_by_region', JSON.stringify(_revByRegion));
+      localStorage.setItem('revenue_monthly_total', JSON.stringify(_revMonthly));
+      console.log('[RevInject] _sharedConfigCache 패치 완료 (2026-11-v09)');
+    }
+  };
+  // DOMContentLoaded 직후 + 2초 후 한 번 더 (Supabase 비동기 로드 대응)
+  document.addEventListener('DOMContentLoaded', function() {
+    window._revInjectPatch();
+    setTimeout(window._revInjectPatch, 2000);
+    setTimeout(window._revInjectPatch, 5000);
+  });
 } catch(e) { console.warn('revenue inject failed:', e); }
 </script>
 <script>
