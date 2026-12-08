@@ -2627,7 +2627,12 @@ function computeSummary(tasks, kpis) {
   // KPI 수 집계
   const kpiList  = kpis || state._lastKpis || [];
   const kpiTotal = kpiList.length;
-  const kpiDone  = kpiList.filter(k=>k.progress_status==='완료'||k.progress_status==='달성').length;
+  const _allTasksForKpi = state._lastKpiTasks || _effTasks;
+  const kpiDone  = kpiList.filter(k=>{
+    if(k.progress_status==='완료'||k.progress_status==='달성') return true;
+    var kt = _allTasksForKpi.filter(t=>t.kpi_id===k.id);
+    return kt.length>0 && kt.every(t=>t.status==='done'||t.status==='완료');
+  }).length;
   const avgProgCapped = Math.min(100, Math.max(0, avgProg||0));
     const budget   = _budgetPlanAnnual > 0 ? _budgetPlanAnnual : _taskBudgetKrw;
   return { total,done,inProg,blocked,todo,delayed,budget,spend,spendKrw:_totalSpendKrw,revenue,leads,avgProg:avgProgCapped,compRate,roi,kpiTotal,kpiDone,thisMonthRev:_thisMonthRev };
@@ -2827,8 +2832,20 @@ function renderKPICards(s) {
       }
     });
     var _avg = _ratios.length ? _ratios.reduce(function(a,b){return a+b;},0)/_ratios.length : 0;
-    var _kDone = _kl.filter(function(k){return k.progress_status==='완료'||k.progress_status==='달성';}).length;
-    var _kInProg = _kl.filter(function(k){return k.progress_status==='진행 중';}).length;
+    // 완료 판정: progress_status가 '완료'/'달성' 이거나, 소속 태스크가 모두 done인 경우
+    var _allTasks = state._lastKpiTasks || state.tasks || [];
+    var _kDone = _kl.filter(function(k){
+      if(k.progress_status==='완료'||k.progress_status==='달성') return true;
+      var kt = _allTasks.filter(function(t){return t.kpi_id===k.id;});
+      return kt.length>0 && kt.every(function(t){return t.status==='done'||t.status==='완료';});
+    }).length;
+    // 진행중 판정: 완료가 아니고 '시작 전'/'보류'도 아닌 것 (실제 활동 중인 KPI)
+    var _kInProg = _kl.filter(function(k){
+      var isDone = k.progress_status==='완료'||k.progress_status==='달성';
+      var isNotStarted = k.progress_status==='시작 전'||k.progress_status==='보류'||!k.progress_status;
+      if(isDone||isNotStarted) return false;
+      return true; // '진행 중' 또는 기타 활성 상태
+    }).length;
     return { avg: _avg, total: _total, done: _kDone, inProg: _kInProg };
   })();
   const _kpiProgStr = 'KPI 완료 '+fmtNum(_kpiAchData.done)+'개 / '+fmtNum(_kpiAchData.total)+'개 · 진행중 '+fmtNum(_kpiAchData.inProg)+'개';
