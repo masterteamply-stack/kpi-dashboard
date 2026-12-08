@@ -8836,15 +8836,17 @@ function renderTop7KPI(kpis, tasks) {
 
   wrap.innerHTML = sorted.map(({ kpi, rate, result, target, hasData, taskCnt }, i) => {
     const rank    = i + 1;
+    const isOver  = rate > 100;
     const barW    = Math.min(rate, 100);
-    const color   = _top7Mode === 'best'
-      ? (rate >= 80 ? '#5c6b4a' : rate >= 50 ? '#b8962e' : '#9e4a3a')
-      : (rate < 30  ? '#9e4a3a' : rate < 60  ? '#b8962e' : '#5c6b4a');
+    // 초과 달성 시 별도 색상 (짙은 녹색)
+    const color   = isOver ? '#1e5c1e'
+      : _top7Mode === 'best'
+        ? (rate >= 80 ? '#5c6b4a' : rate >= 50 ? '#b8962e' : '#9e4a3a')
+        : (rate < 30  ? '#9e4a3a' : rate < 60  ? '#b8962e' : '#5c6b4a');
     // owners: UUID면 이름으로 변환
     const owners = (kpi.owners||'').split(',').map(function(o){
       o = o.trim();
       if(!o) return '';
-      // UUID 패턴이면 owners 테이블에서 이름 조회
       if(/^[0-9a-f-]{36}$/i.test(o)) {
         var ow = (state.owners||[]).find(function(x){ return x.id===o; });
         return ow ? ow.name : o;
@@ -8853,8 +8855,16 @@ function renderTop7KPI(kpis, tasks) {
     }).filter(Boolean).join(', ');
     const problem = _top7Mode==='worst' && rate < 40;
     const rateLabel = hasData ? `${rate}%` : '–';
+    const overBadge = isOver ? `<span style="font-size:9px;color:#1e5c1e;background:#e4f0e4;border:1px solid #a8d0a8;padding:1px 5px;border-radius:2px;flex-shrink:0;font-weight:700">+${rate-100}% 초과</span>` : '';
     const targetLabel = target ? _fmtT(target) : '–';
     const unit = kpi.unit || '';
+    // 초과 달성 시 바: 목표선(80% 위치에 흰 선) + 초과 구간 강조
+    const barHtml = isOver
+      ? `<div class="top7-bar-wrap" style="position:relative">
+           <div class="top7-bar" style="width:100%;background:linear-gradient(90deg,${color},#2e8b2e)"></div>
+           <div style="position:absolute;top:0;left:80%;width:1.5px;height:100%;background:rgba(255,255,255,.7)"></div>
+         </div>`
+      : `<div class="top7-bar-wrap"><div class="top7-bar" style="width:${barW}%;background:${color}"></div></div>`;
 
     return `<div class="top7-row" onclick="openKpiDetail('${esc(kpi.id)}')">
       <div style="min-width:0">
@@ -8862,15 +8872,14 @@ function renderTop7KPI(kpis, tasks) {
           <span class="top7-rank" style="color:${rank<=3?'#5c6b4a':'#8a8278'}">${rank}</span>
           <div class="top7-kpi-name">${esc(kpi.title||'')}</div>
           ${problem?'<span style="font-size:10px;color:#9e4a3a;background:#f5e8e6;padding:1px 6px;border-radius:2px;flex-shrink:0">주의</span>':''}
+          ${overBadge}
         </div>
         <div style="padding-left:24px">
           <div class="top7-kpi-owner">${esc(owners||'-')} · Task ${taskCnt}건</div>
           <div style="font-size:10px;color:#8a8278;margin:2px 0">
             목표 ${targetLabel}${unit?' ('+esc(unit)+')':''} ${(hasData&&result!=null)?'· 실적 '+_fmtT(result):''}
           </div>
-          <div class="top7-bar-wrap">
-            <div class="top7-bar" style="width:${barW}%;background:${color}"></div>
-          </div>
+          ${barHtml}
         </div>
       </div>
       <div class="top7-pct" style="color:${color}">${rateLabel}</div>
