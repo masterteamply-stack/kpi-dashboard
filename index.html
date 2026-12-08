@@ -7190,6 +7190,35 @@ async function refreshDashboard() {
       } catch(e) { console.warn('[Rev2611] 갱신 실패:', e); }
     })();
 
+    // ── B2D-03 Choice Kit 최종 실적 동기화 (캠페인 ~2026-11-30 종료) ──
+    (async function _injectB2D03Final() {
+      var _B2D03_VER = '2026-11-b2d03-v01';
+      var _cached = localStorage.getItem('_b2d03_inject_ver');
+      if (_cached === _B2D03_VER) return; // 이미 적용됨
+      var _kpis = state._lastKpis || [];
+      var _b2d03 = _kpis.find(function(k){ return k.kpi_key === 'B2D-03'; });
+      if (!_b2d03 || !_b2d03.id) { console.warn('[B2D03] KPI 미발견, 스킵'); return; }
+      var _upd = {
+        progress_status: '달성',
+        statement: 'Choice kit 참여 고객사 오더 금액 전년 대비 20% 증가 목표 · 캠페인 기간 ~2026-11-30 종료 · 연관 오더 $4.36M → $4.92M (+12.8%) / 목표 $5.25M 대비 94% · 참여 62곳 · 19개 캠페인 전부 집행 · 대상 SKU 전환 486종 (37.7%)',
+        q1_result: '캠페인 설계 및 고객사 선정 완료 · 5월 오더 집계 시작 · 초기 권역별 프로모션 론칭 (ASIA Sell-out, CIS Choice Kit, LATAM CTR MarketFit 등)',
+        q2_result: '집행 캠페인 12개 운영 중 · LATAM CTR MarketFit $494K 오더 · ASIA Sell-out 목표 $823K 대비 누적 진행 · Chinese Vehicle Promotion 전 권역 카탈로그 배포 완료',
+        q3_result: 'ASIA Sell-out 목표 초과 (128%) · CIS Asian vehicle 전환 100% · SteerStar 오더 미션 5곳 달성 · Portfolio Expansion Program (MENA) +84.7% · 연관 오더 누적 $3.8M 수준',
+        q4_result: '캠페인 기간(~2026-11-30) 최종 실적\n\n📦 연관 오더: $4.36M → $4.92M (+12.8%)\n· 목표 $5.25M 대비 달성률 94%\n\n🔑 대상 SKU 오더 전환: 377 → 486종 (+29%)\n· 대상 1,289종 중 전환율 37.7%\n\n🌐 집행 캠페인: 19 / 19개 완료\n👥 참여 고객사: 62곳\n· LATAM 27곳 · CIS 17곳 · ASIA 12곳 · MENA 3곳 · NA 1곳 · KR 1곳 · OC 1곳\n\n📊 권역별 오더 YoY\n· LATAM: $691K → $1.40M (+102%)\n· ASIA Sell-out: 목표 $823K → $1.06M (128%)\n· CIS: $2.09M → $1.68M (-20%)\n· MENA: +78% (Chinese 포함 $264K)\n· KR: $133K → $161K (+21%)\n· NA: $476K → $255K (-47%)\n\n📌 SteerStar 오더 미션: 7곳 중 5곳 달성 · 목표 $1.18M → $1.54M (131%)'
+      };
+      try {
+        var _res = await state.sb.from('kpis').update(_upd).eq('id', _b2d03.id);
+        if (_res.error) throw _res.error;
+        // 메모리 캐시 즉시 반영
+        Object.assign(_b2d03, _upd);
+        localStorage.setItem('_b2d03_inject_ver', _B2D03_VER);
+        console.log('[B2D03] 최종 실적 Supabase 반영 완료:', _B2D03_VER);
+        // KPI 카드 재렌더
+        var _cs = computeSummary(state.tasks||[], state._lastKpis||[]);
+        renderKPICards(_cs); renderSummary(_cs);
+      } catch(e) { console.warn('[B2D03] 업데이트 실패:', e); }
+    })();
+
     // 디지털 KPI 입력 시트 초기 렌더 (Supabase 로드 완료 후 1회)
     if(window._dkpiInitPending) {
       window._dkpiInitPending = false;
