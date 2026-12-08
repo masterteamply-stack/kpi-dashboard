@@ -3534,7 +3534,7 @@ function renderSummary(s) {
      72,  // KR
      100,300  // MENA Dynatrade·MESK
     ].forEach(function(r){if(r>=100)_ckCustAchieved2++;if(r>=120)_ckCustOver2++;});
-    var _ckTotalRate2 = 125; // $4.92M / $3.95M (전년$3.29M×1.2) = 124.6% → 125% · 2026-11-30 최종
+    var _ckTotalRate2 = 94; // $4.92M / $5.25M (전년$4.36M×1.2) = 93.7% → 94% · 2026-11-30 최종
     var _ckOverRate2 = Math.round(_ckCustOver2/57*100); // 120%+ 달성 비율 (전체 57사 기준)
     h += '<div style="background:#f5f2ed;border-radius:6px;padding:7px 10px">';
     h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">';
@@ -3545,7 +3545,7 @@ function renderSummary(s) {
     h += '</div>';
     h += '</div>';
     // KPI 히어로: 120% 목표 기준 달성률 + 잔여금액
-    // 120% 목표 = $3.95M (전년 $3.29M×1.2), 최종 $4.92M = 125% → 목표 초과 달성 · 2026-11-30 최종
+    // 120% 목표 = $5.25M (전년 $4.36M×1.2), 최종 $4.92M = 94% · 잔여 $0.33M · 2026-11-30 최종
     // 팀 KPI + 매출 2컬럼 그리드
     h += '<div style="margin-top:5px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch">';
     // 좌: 팀 KPI 히어로
@@ -3557,21 +3557,21 @@ function renderSummary(s) {
     h += '<div style="font-size:34px;font-weight:900;color:#b87020;line-height:1">'+_ckTotalRate2+'</div>';
     h += '<div style="font-size:15px;font-weight:800;color:#b87020">%</div>';
     h += '</div>';
-    h += '<div style="font-size:8px;color:#9a7030;font-weight:600;margin-top:1px">120% 목표 대비 달성 · $4.92M</div>';
+    h += '<div style="font-size:8px;color:#9a7030;font-weight:600;margin-top:1px">120% 목표 대비 달성 · $4.92M / $5.25M</div>';
     h += '</div>';
     h += '<div style="text-align:right">';
-    h += '<div style="font-size:9px;color:#3a7a3a;font-weight:700;margin-bottom:1px">초과 달성</div>';
-    h += '<div style="font-size:20px;font-weight:900;color:#3a6b3a;line-height:1">+$0.97M</div>';
-    h += '<div style="font-size:7.5px;color:#3a6b3a;margin-top:1px">목표 초과 · +24.6%</div>';
+    h += '<div style="font-size:9px;color:#c0401a;font-weight:700;margin-bottom:1px">잔여 목표</div>';
+    h += '<div style="font-size:20px;font-weight:900;color:#c0401a;line-height:1">$0.33M</div>';
+    h += '<div style="font-size:7.5px;color:#b06030;margin-top:1px">잔여 목표 · 120% 목표 $5.25M</div>';
     h += '</div>';
     h += '</div>';
     h += '<div style="margin-top:7px;background:#e8d4a0;border-radius:3px;height:7px;overflow:hidden;position:relative">';
-    h += '<div style="width:100%;height:100%;background:linear-gradient(90deg,#3a7a3a,#5ab85a);border-radius:3px"></div>';
-    h += '<div style="position:absolute;top:0;left:80%;height:100%;width:2px;background:rgba(255,255,255,.6)"></div>';
+    h += '<div style="width:94%;height:100%;background:linear-gradient(90deg,#c17f3a,#e8a848);border-radius:3px"></div>';
+    h += '<div style="position:absolute;top:0;left:94%;right:0;height:100%;background:repeating-linear-gradient(90deg,#f5ddb0 0,#f5ddb0 4px,#e8d4a0 4px,#e8d4a0 8px);border-radius:0 3px 3px 0"></div>';
     h += '</div>';
     h += '<div style="margin-top:3px;display:flex;justify-content:space-between;font-size:7px;color:#b0a898">';
-    h += '<span style="color:#3a7a3a;font-weight:700">달성 125%</span>';
-    h += '<span style="color:#3a7a3a;font-weight:700">목표 초과 달성 · $4.92M / $3.95M</span>';
+    h += '<span style="color:#b87020;font-weight:700">달성 94%</span>';
+    h += '<span style="color:#c0401a;font-weight:700">잔여 6% · $0.33M · 목표 $5.25M</span>';
     h += '</div>';
     h += '<div style="margin-top:5px;padding-top:5px;border-top:1px solid #e8d4a0;display:flex;gap:10px">';
     h += '<div style="font-size:8px;color:#8a8278">목표달성 <span style="font-weight:800;color:#3a6b3a">'+_ckCustAchieved2+'사</span></div>';
@@ -3979,8 +3979,8 @@ function showCKCustomerKpi() {
     {name:'GULF MOTORS',                no:'289204', reg:'MENA',  target:20000,   actual:0,       rate:0},
     {name:'TECHNICAL AUTO',             no:'289205', reg:'MENA',  target:20000,   actual:100,     rate:0}
   ];
-  // 연관 오더 합계: $4.92M / 목표 $3.95M (전년 $3.29M×1.2) = 124.6% → 125% · 2026-11-30 최종
-  var _totalTgt = 3950000, _totalAct = 4920000, _totalRate = 125;
+  // 연관 오더 합계: $4.92M / 목표 $5.25M (전년 $4.36M×1.2) = 93.7% → 94% · 2026-11-30 최종
+  var _totalTgt = 5250000, _totalAct = 4920000, _totalRate = 94;
   var _achieved = _ckCustData.filter(function(c){return c.rate>=100;}).length;
 
   var h = '';
@@ -7539,19 +7539,19 @@ function renderKpiGauge(kpi, taskList) {
     })();
     var _ckTotal = _ckOrd ? (_ckOrd.total||0) : 4920000; // 2026-11-30 최종 $4.92M
     var _ckCnt   = _ckOrd ? (_ckOrd.count||0) : 4863;    // 2026-11-30 최종
-    var _ckRate  = Math.round(_ckTotal/3950000*100); // $4.92M / $3.95M 목표 = 124.6% → 125%
+    var _ckRate  = Math.round(_ckTotal/5250000*100); // $4.92M / $5.25M 목표 (전년$4.36M×1.2) = 93.7% → 94%
     var _ckColor = _ckRate >= 100 ? '#2a6b2a' : _ckRate >= 80 ? '#3d7a2e' : _ckRate >= 50 ? '#b8962e' : '#c04a30';
     var _ckBw    = Math.min(100, _ckRate);
     var _ckFmt   = function(v){ if(v>=1000000) return '$'+(v/1000000).toFixed(2)+'M'; if(v>=1000) return '$'+(v/1000).toFixed(0)+'K'; return '$'+v; };
     var _ckOverLabel = _ckRate >= 100 ? ' ✓ 목표 초과' : '';
     return '<div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px">'
       +'<span class="kpi-gauge-pct" style="color:'+_ckColor+'">'+_ckRate+'%</span>'
-      +'<span style="font-size:9px;color:'+_ckColor+';font-weight:700">캠페인 연관 오더 · 목표 $3.95M'+_ckOverLabel+'</span>'
+      +'<span style="font-size:9px;color:'+_ckColor+';font-weight:700">캠페인 연관 오더 · 목표 $5.25M'+_ckOverLabel+'</span>'
       +'</div>'
       +'<div class="kpi-gauge-outer"><div class="kpi-gauge-bar" style="width:'+_ckBw+'%;background:'+_ckColor+'"></div></div>'
       +'<div style="font-size:10px;color:#6b6259;margin-top:3px">'
         +'<span style="color:'+_ckColor+';font-weight:700">'+_ckFmt(_ckTotal)+'</span>'
-        +'<span style="color:#8a8278"> / $3.95M · '+new Intl.NumberFormat('ko-KR').format(_ckCnt)+'건</span>'
+        +'<span style="color:#8a8278"> / $5.25M · '+new Intl.NumberFormat('ko-KR').format(_ckCnt)+'건</span>'
       +'</div>'
       +'<div style="margin-top:4px"><a href="https://masterteamply-stack.github.io/choicekit-dashboard/promo_dashboard_v10_6.html#p7" target="_blank" style="font-size:9px;background:#f7f0e4;border:1px solid #d4b87a;border-radius:3px;padding:1px 7px;color:#9a6820;text-decoration:none;font-weight:600">상세 분석 →</a></div>';
   }
