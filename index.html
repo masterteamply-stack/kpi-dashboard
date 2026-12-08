@@ -8778,6 +8778,25 @@ function renderTop7KPI(kpis, tasks) {
 
     let result, target, rateOverride;
 
+    // ── B2D-03 (Choice kit 확장 전개): 오더 기반 실제 달성률 오버라이드 ──
+    // 목표 $5.25M (전년 $4.36M×1.2), 최종 실적 $4.92M = 94% · 2026-11-30 종료
+    if(kpi.kpi_key === 'B2D-03') {
+      try {
+        const _ckOrd03 = (function(){
+          try {
+            var _d=JSON.parse(localStorage.getItem('ck_order_cache_backup')||localStorage.getItem('ck_order_cache')||'null');
+            if(_d&&_d._src==='promo_dashboard_v10_6') return _d;
+          } catch(_e){}
+          return state.choiceKitOrder||null;
+        })();
+        const _ckAct03 = (_ckOrd03&&_ckOrd03.total) ? _ckOrd03.total : 4920000;
+        const _ckTgt03 = 5250000; // 전년 $4.36M × 1.2
+        result = _ckAct03;
+        target = _ckTgt03;
+        rateOverride = Math.round(_ckAct03 / _ckTgt03 * 100); // 94%
+      } catch(e) {}
+    }
+
     // ── B2D-04 (O2O + Survey 통합 마케팅 리드): computeMarketingLeads() 기준 ──
     if(kpi.kpi_key === 'B2D-04') {
       try {
@@ -8824,7 +8843,11 @@ function renderTop7KPI(kpis, tasks) {
 
     const finalRate = rateOverride != null ? rateOverride : rate;
     const hasData = taskCnt > 0 || result != null;
-    return {kpi, rate: finalRate, result, target, hasData, taskCnt};
+    // B2D-03: 달러 포맷 오버라이드
+    const fmtOverride = kpi.kpi_key === 'B2D-03'
+      ? (v => v>=1000000 ? '$'+(v/1000000).toFixed(2)+'M' : v>=1000 ? '$'+(v/1000).toFixed(0)+'K' : '$'+v)
+      : null;
+    return {kpi, rate: finalRate, result, target, hasData, taskCnt, fmtOverride};
   });
 
   // 달성률 기준 정렬
@@ -8834,7 +8857,7 @@ function renderTop7KPI(kpis, tasks) {
       : a.rate - b.rate
   ).slice(0, 5);
 
-  wrap.innerHTML = sorted.map(({ kpi, rate, result, target, hasData, taskCnt }, i) => {
+  wrap.innerHTML = sorted.map(({ kpi, rate, result, target, hasData, taskCnt, fmtOverride }, i) => {
     const rank    = i + 1;
     const isOver  = rate > 100;
     const barW    = Math.min(rate, 100);
@@ -8856,8 +8879,9 @@ function renderTop7KPI(kpis, tasks) {
     const problem = _top7Mode==='worst' && rate < 40;
     const rateLabel = hasData ? `${rate}%` : '–';
     const overBadge = isOver ? `<span style="font-size:9px;color:#1e5c1e;background:#e4f0e4;border:1px solid #a8d0a8;padding:1px 5px;border-radius:2px;flex-shrink:0;font-weight:700">+${rate-100}% 초과</span>` : '';
-    const targetLabel = target ? _fmtT(target) : '–';
-    const unit = kpi.unit || '';
+    const _fmt = fmtOverride || _fmtT;
+    const targetLabel = target ? _fmt(target) : '–';
+    const unit = fmtOverride ? '' : (kpi.unit || ''); // 달러 포맷 시 단위 중복 제거
     // 초과 달성 시 바: 목표선(80% 위치에 흰 선) + 초과 구간 강조
     const barHtml = isOver
       ? `<div class="top7-bar-wrap" style="position:relative">
@@ -8877,7 +8901,7 @@ function renderTop7KPI(kpis, tasks) {
         <div style="padding-left:24px">
           <div class="top7-kpi-owner">${esc(owners||'-')} · Task ${taskCnt}건</div>
           <div style="font-size:10px;color:#8a8278;margin:2px 0">
-            목표 ${targetLabel}${unit?' ('+esc(unit)+')':''} ${(hasData&&result!=null)?'· 실적 '+_fmtT(result):''}
+            목표 ${targetLabel}${unit?' ('+esc(unit)+')':''} ${(hasData&&result!=null)?'· 실적 '+_fmt(result):''}
           </div>
           ${barHtml}
         </div>
