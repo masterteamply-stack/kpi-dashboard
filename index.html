@@ -3592,14 +3592,14 @@ function renderSummary(s) {
   }
 
   // 4-2. SteerStar 미션 달성도 요약 카드
-  // 종합 달성률: (오더 100cap + 설문 71.0%) / 2 = 85.5% → 86%
+  // 종합 달성률: (오더 100cap + 설문 81.8%) / 2 = 90.9% · 출처 choicekit p7 sec-rpt-steerstar (11월 기준)
   h += '<div style="background:linear-gradient(135deg,#f9f6f0,#f0ede5);border:1px solid #d8d3c8;border-radius:8px;padding:10px 12px">';
   // 헤더: 타이틀 + 종합 달성률 + 링크
   h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">';
   h += '<div style="display:flex;align-items:center;gap:8px">';
   h += '<div style="font-size:9px;font-weight:700;color:#6b5a3a;text-transform:uppercase;letter-spacing:.06em">⭐ SteerStar 미션 · 11월 기준</div>';
   h += '<div style="display:flex;align-items:baseline;gap:3px;background:#fff;border:1.5px solid #c8b060;border-radius:5px;padding:2px 8px">';
-  h += '<span style="font-size:16px;font-weight:900;color:#8a6010;line-height:1">85.5%</span>';
+  h += '<span style="font-size:16px;font-weight:900;color:#8a6010;line-height:1">90.9%</span>';
   h += '<span style="font-size:8px;font-weight:700;color:#a07820">종합</span>';
   h += '</div>';
   h += '</div>';
@@ -3607,18 +3607,18 @@ function renderSummary(s) {
   h += '</div>';
   // 종합 진행바
   h += '<div style="height:5px;background:#ede8df;border-radius:999px;overflow:hidden;margin-bottom:7px">';
-  h += '<div style="height:100%;width:85.5%;background:linear-gradient(90deg,#c8a040,#e8c060);border-radius:999px"></div>';
+  h += '<div style="height:100%;width:90.9%;background:linear-gradient(90deg,#c8a040,#e8c060);border-radius:999px"></div>';
   h += '</div>';
   // 2컬럼: 오더 / 설문
   h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
-  // 오더 미션 · $1.48M / $1.18M = 125.5%
+  // 오더 미션 · $1.54M / $1.18M = 130.8% · 5/7곳 완료
   h += '<div style="background:#fff;border-radius:6px;padding:7px 9px;border:1px solid #d4e8d4">';
   h += '<div style="font-size:8px;font-weight:700;color:#5c6b4a;margin-bottom:3px">🛒 오더 미션</div>';
   h += '<div style="display:flex;align-items:baseline;gap:4px">';
-  h += '<span style="font-size:19px;font-weight:800;color:#2a7c2a;line-height:1">125.5%</span>';
+  h += '<span style="font-size:19px;font-weight:800;color:#2a7c2a;line-height:1">130.8%</span>';
   h += '<span style="font-size:10px;color:#2a7c2a;font-weight:700">초과 ✓</span>';
   h += '</div>';
-  h += '<div style="font-size:9px;color:#5c6b4a;margin-top:1px">$1.48M / $1.18M 목표 · 7곳</div>';
+  h += '<div style="font-size:9px;color:#5c6b4a;margin-top:1px">$1.54M / $1.18M 목표 · 5/7곳 완료</div>';
   h += '<div style="height:4px;background:#e0f0e0;border-radius:999px;overflow:hidden;margin-top:4px">';
   h += '<div style="height:100%;width:100%;background:#2a7c2a;border-radius:999px"></div></div>';
   h += '</div>';
@@ -3626,12 +3626,12 @@ function renderSummary(s) {
   h += '<div style="background:#fff;border-radius:6px;padding:7px 9px;border:1px solid #e8d8b0">';
   h += '<div style="font-size:8px;font-weight:700;color:#7a6010;margin-bottom:3px">📋 설문 미션</div>';
   h += '<div style="display:flex;align-items:baseline;gap:4px">';
-  h += '<span style="font-size:19px;font-weight:800;color:#b8962e;line-height:1">71.0%</span>';
+  h += '<span style="font-size:19px;font-weight:800;color:#b8962e;line-height:1">81.8%</span>';
   h += '<span style="font-size:10px;color:#8a8278">진행중</span>';
   h += '</div>';
-  h += '<div style="font-size:9px;color:#7a6010;margin-top:1px">994 / 1,400명 · 달성 2곳</div>';
+  h += '<div style="font-size:9px;color:#7a6010;margin-top:1px">981 / 1,200명 · 달성 2곳</div>';
   h += '<div style="height:4px;background:#f5eacc;border-radius:999px;overflow:hidden;margin-top:3px">';
-  h += '<div style="height:100%;width:71%;background:#b8962e;border-radius:999px"></div></div>';
+  h += '<div style="height:100%;width:81.8%;background:#b8962e;border-radius:999px"></div></div>';
   h += '</div>';
   h += '</div></div>';
 
@@ -7559,15 +7559,15 @@ function renderKpiGauge(kpi, taskList) {
   // ── 특별 처리: SteerStar 리포지셔닝 KPI → 오더+설문 종합 달성률 표시 ──
   var _SS_KPI_ID = '4c8d6d94-28eb-497a-86b2-5beee82e72fc';
   if(kpi.id === _SS_KPI_ID) {
-    // 오더 미션: $1.48M / $1.18M = 125.5% → 100 cap
-    var _ssOrderRate  = 125.5;
+    // 오더 미션: $1.54M / $1.18M = 130.8% → 100 cap
+    var _ssOrderRate  = 130.8;
     var _ssOrderCap   = 100;
-    // 설문 미션: 994 / 1,400명 = 71.0%
-    var _ssSurveyRate = 71.0;
-    var _ssSurveyCount = 994;
-    var _ssSurveyTarget = 1400;
-    // 종합: (100 + 71.0) / 2 = 85.5%
-    var _ssCombined   = Math.round((_ssOrderCap + _ssSurveyRate) / 2 * 10) / 10; // 85.5
+    // 설문 미션: 981 / 1,200명 = 81.8%
+    var _ssSurveyRate = 81.8;
+    var _ssSurveyCount = 981;
+    var _ssSurveyTarget = 1200;
+    // 종합: (100 + 81.8) / 2 = 90.9%
+    var _ssCombined   = Math.round((_ssOrderCap + _ssSurveyRate) / 2 * 10) / 10; // 90.9
     var _ssCombinedDisp = _ssCombined % 1 === 0 ? _ssCombined : _ssCombined.toFixed(1);
     var _ssColor = _ssCombined >= 80 ? '#5c8a3a' : _ssCombined >= 60 ? '#b8962e' : '#c04a30';
     var _ssBw = Math.min(100, _ssCombined);
@@ -7588,7 +7588,7 @@ function renderKpiGauge(kpi, taskList) {
       +       '<span style="font-size:14px;font-weight:900;color:#2a7c2a;line-height:1">'+_ssOrderRate+'%</span>'
       +       '<span style="font-size:8px;color:#2a7c2a;font-weight:700">초과 ✓</span>'
       +     '</div>'
-      +     '<div style="font-size:8px;color:#8a8278;margin-top:1px">$1.48M / $1.18M 목표</div>'
+      +     '<div style="font-size:8px;color:#8a8278;margin-top:1px">$1.54M / $1.18M 목표</div>'
       +   '</div>'
       // 설문
       +   '<div style="background:#fffbf0;border:1px solid #e8d8a0;border-radius:4px;padding:4px 6px">'
@@ -8308,18 +8308,18 @@ function openKpiDetail(kpiId) {
       var _k = (built.kpi2.kpi_key||'').toLowerCase();
       var _isSteer = _t.indexOf('steerstar')>=0 || _t.indexOf('스티어스타')>=0 || _t.indexOf('앰배서더')>=0 || _k.indexOf('ss-')>=0 || _t.indexOf('ambassador')>=0 || _t.indexOf('steer')>=0 || _k.indexOf('steer')>=0;
       if(!_isSteer) return '';
-      // 오더 미션 데이터 · $1.48M / $1.18M = 125.5% · p7 2026-10-30
-      var _orderRate = 125.5;
+      // 오더 미션 데이터 · $1.54M / $1.18M = 130.8% · p7 11월 기준
+      var _orderRate = 130.8;
       var _orderColor = '#2a7c2a';
       // 설문 미션 데이터
-      var _surveyCount = 994;
-      var _surveyTarget = 1400;
-      var _surveyRate = 71.0;
+      var _surveyCount = 981;
+      var _surveyTarget = 1200;
+      var _surveyRate = 81.8;
       var _surveyGoalMet = 2;
       var _surveyColor = '#b8962e';
       // 종합 진척률: 오더(100% 기준 초과달성 = 100 cap) + 설문 단순 평균
-      // 125.5% → 100 cap, 설문 71.0% → (100+71)/2 = 85.5%
-      var _combined = Math.round((_orderRate > 100 ? 100 : _orderRate) / 2 + _surveyRate / 2);
+      // 130.8% → 100 cap, 설문 81.8% → (100+81.8)/2 = 90.9%
+      var _combined = Math.round(((_orderRate > 100 ? 100 : _orderRate) / 2 + _surveyRate / 2) * 10) / 10;
       var _combinedColor = _combined >= 80 ? '#2a7c2a' : _combined >= 60 ? '#b8962e' : '#c04a3a';
       var _ckUrl = 'https://masterteamply-stack.github.io/choicekit-dashboard/promo_dashboard_v10_6.html#p6';
       return '<div class="kpi-detail-section" style="background:linear-gradient(135deg,#f5f2ed 0%,#ede8df 100%);border-radius:10px;padding:16px 20px;border:1px solid #d8d3c8">'
@@ -8360,7 +8360,7 @@ function openKpiDetail(kpiId) {
         + '<div style="font-size:30px;font-weight:900;color:'+_orderColor+';line-height:1">'+_orderRate+'%</div>'
         + '<div style="font-size:12px;font-weight:700;color:'+_orderColor+'">달성 ✓</div>'
         + '</div>'
-        + '<div style="font-size:11px;color:#5c6b4a;margin-bottom:8px">$1.48M / $1.18M 목표 · 7개사</div>'
+        + '<div style="font-size:11px;color:#5c6b4a;margin-bottom:8px">$1.54M / $1.18M 목표 · 7개사 중 5곳 완료</div>'
         + '<div style="height:6px;background:#e0f0e0;border-radius:999px;overflow:hidden">'
         + '<div style="height:100%;width:100%;background:'+_orderColor+';border-radius:999px"></div>'
         + '</div>'
@@ -8380,7 +8380,7 @@ function openKpiDetail(kpiId) {
         + '<div style="height:6px;background:#f5eacc;border-radius:999px;overflow:hidden">'
         + '<div style="height:100%;width:'+Math.min(100,_surveyRate)+'%;background:'+_surveyColor+';border-radius:999px"></div>'
         + '</div>'
-        + '<div style="font-size:10px;color:#8a8278;margin-top:5px">목표 1,400명 · 잔여 '+((_surveyTarget-_surveyCount).toLocaleString())+'명</div>'
+        + '<div style="font-size:10px;color:#8a8278;margin-top:5px">목표 1,200명 · 잔여 '+((_surveyTarget-_surveyCount).toLocaleString())+'명</div>'
         + '</div>'
         + '</div>'
         + '</div>';
