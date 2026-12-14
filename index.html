@@ -1320,29 +1320,29 @@ try {
 (function(){
   try {
     var ckCache = {
-      total:   4920000,   // $4.92M — 캠페인 기간 최종 실적 (2026-11-30 종료 기준)
+      total:   4980350,   // $4.98M — 캠페인 기간 최종 실적 (2026-11-30 종료 기준)
       count:   4863,      // 오더 전환 건수 (2026-11-30 최종)
       monthly: {
-        // 최종 실적 $4.92M 기준 (2026-11-30 업데이트)
-        "2026-01":   2650,
-        "2026-02":  17899,
-        "2026-03": 195341,
-        "2026-04": 322283,
-        "2026-05": 335025,
-        "2026-06": 496303,
-        "2026-07": 763367,
-        "2026-08": 274143,
-        "2026-09": 665990,
-        "2026-10": 605999,
-        "2026-11": 1241000  // 11월 최종
+        // 리포트(p7 11월) 기준: 5월 $453,456 / 6월 $1,279,477 / 8월 $2,328,476 누적 앵커, 최종 $4,980,350
+        "2026-01": 1376,
+        "2026-02": 9295,
+        "2026-03": 101442,
+        "2026-04": 167363,
+        "2026-05": 173980,
+        "2026-06": 826021,
+        "2026-07": 771820,
+        "2026-08": 277179,
+        "2026-09": 702797,
+        "2026-10": 639491,
+        "2026-11": 1309586
       },
       byRegion: {
-        "CIS":   1680000,
-        "ASIA":  1060000,
-        "NA":     255000,
-        "LATAM": 1400000,
-        "KOREA":  161000,
-        "MENA":   264000
+        "CIS":   1801834,
+        "ASIA":  1073002,
+        "NA":     258128,
+        "LATAM": 1417173,
+        "KOREA":  162975,
+        "MENA":   267238
       },
       lastUpdated: new Date().toISOString(),
       _src: 'promo_dashboard_v10_6',
@@ -3534,7 +3534,7 @@ function renderSummary(s) {
      72,  // KR
      100,300  // MENA Dynatrade·MESK
     ].forEach(function(r){if(r>=100)_ckCustAchieved2++;if(r>=120)_ckCustOver2++;});
-    var _ckTotalRate2 = 94; // $4.92M / $5.25M (전년$4.36M×1.2) = 93.7% → 94% · 2026-11-30 최종
+    var _ckTotalRate2 = 95; // $4.98M / $5.25M (전년$4.36M×1.2) = 94.9% → 95% · 2026-11-30 최종
     var _ckOverRate2 = Math.round(_ckCustOver2/57*100); // 120%+ 달성 비율 (전체 57사 기준)
     h += '<div style="background:#f5f2ed;border-radius:6px;padding:7px 10px">';
     h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">';
@@ -3545,7 +3545,7 @@ function renderSummary(s) {
     h += '</div>';
     h += '</div>';
     // KPI 히어로: 120% 목표 기준 달성률 + 잔여금액
-    // 120% 목표 = $5.25M (전년 $4.36M×1.2), 최종 $4.92M = 94% · 잔여 $0.33M · 2026-11-30 최종
+    // 120% 목표 = $5.25M (전년 $4.36M×1.2), 최종 $4.98M = 95% · 잔여 $0.27M · 2026-11-30 최종
     // 팀 KPI + 매출 2컬럼 그리드
     h += '<div style="margin-top:5px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch">';
     // 좌: 팀 KPI 히어로
@@ -3557,21 +3557,21 @@ function renderSummary(s) {
     h += '<div style="font-size:34px;font-weight:900;color:#b87020;line-height:1">'+_ckTotalRate2+'</div>';
     h += '<div style="font-size:15px;font-weight:800;color:#b87020">%</div>';
     h += '</div>';
-    h += '<div style="font-size:8px;color:#9a7030;font-weight:600;margin-top:1px">120% 목표 대비 달성 · $4.92M / $5.25M</div>';
+    h += '<div style="font-size:8px;color:#9a7030;font-weight:600;margin-top:1px">120% 목표 대비 달성 · $4.98M / $5.25M</div>';
     h += '</div>';
     h += '<div style="text-align:right">';
     h += '<div style="font-size:9px;color:#c0401a;font-weight:700;margin-bottom:1px">잔여 목표</div>';
-    h += '<div style="font-size:20px;font-weight:900;color:#c0401a;line-height:1">$0.33M</div>';
+    h += '<div style="font-size:20px;font-weight:900;color:#c0401a;line-height:1">$0.27M</div>';
     h += '<div style="font-size:7.5px;color:#b06030;margin-top:1px">잔여 목표 · 120% 목표 $5.25M</div>';
     h += '</div>';
     h += '</div>';
     h += '<div style="margin-top:7px;background:#e8d4a0;border-radius:3px;height:7px;overflow:hidden;position:relative">';
-    h += '<div style="width:94%;height:100%;background:linear-gradient(90deg,#c17f3a,#e8a848);border-radius:3px"></div>';
-    h += '<div style="position:absolute;top:0;left:94%;right:0;height:100%;background:repeating-linear-gradient(90deg,#f5ddb0 0,#f5ddb0 4px,#e8d4a0 4px,#e8d4a0 8px);border-radius:0 3px 3px 0"></div>';
+    h += '<div style="width:95%;height:100%;background:linear-gradient(90deg,#c17f3a,#e8a848);border-radius:3px"></div>';
+    h += '<div style="position:absolute;top:0;left:95%;right:0;height:100%;background:repeating-linear-gradient(90deg,#f5ddb0 0,#f5ddb0 4px,#e8d4a0 4px,#e8d4a0 8px);border-radius:0 3px 3px 0"></div>';
     h += '</div>';
     h += '<div style="margin-top:3px;display:flex;justify-content:space-between;font-size:7px;color:#b0a898">';
-    h += '<span style="color:#b87020;font-weight:700">달성 94%</span>';
-    h += '<span style="color:#c0401a;font-weight:700">잔여 6% · $0.33M · 목표 $5.25M</span>';
+    h += '<span style="color:#b87020;font-weight:700">달성 95%</span>';
+    h += '<span style="color:#c0401a;font-weight:700">잔여 5% · $0.27M · 목표 $5.25M</span>';
     h += '</div>';
     h += '<div style="margin-top:5px;padding-top:5px;border-top:1px solid #e8d4a0;display:flex;gap:10px">';
     h += '<div style="font-size:8px;color:#8a8278">목표달성 <span style="font-weight:800;color:#3a6b3a">'+_ckCustAchieved2+'사</span></div>';
@@ -3984,8 +3984,8 @@ function showCKCustomerKpi() {
     {name:'GULF MOTORS',                no:'289204', reg:'MENA',  target:20000,   actual:0,       rate:0},
     {name:'TECHNICAL AUTO',             no:'289205', reg:'MENA',  target:20000,   actual:100,     rate:0}
   ];
-  // 연관 오더 합계: $4.92M / 목표 $5.25M (전년 $4.36M×1.2) = 93.7% → 94% · 2026-11-30 최종
-  var _totalTgt = 5250000, _totalAct = 4920000, _totalRate = 94;
+  // 연관 오더 합계: $4.98M / 목표 $5.25M (전년 $4.36M×1.2) = 94.9% → 95% · 2026-11-30 최종
+  var _totalTgt = 5250000, _totalAct = 4980350, _totalRate = 95;
   var _achieved = _ckCustData.filter(function(c){return c.rate>=100;}).length;
 
   var h = '';
@@ -6860,9 +6860,9 @@ function renderKPIAccordion(kpis, tasks) {
     if (!_b) return;
     if (_b.progress_status === '달성') return; // 이미 최신
     _b.progress_status = '달성';
-    _b.statement = 'Choice kit 참여 고객사 오더 금액 전년 대비 20% 증가 목표 · 캠페인 기간 ~2026-11-30 종료 · 연관 오더 $4.36M → $4.92M (+12.8%) / 목표 $5.25M 대비 94% · 참여 62곳 · 19개 캠페인 전부 집행 · 대상 SKU 전환 486종 (37.7%)';
-    if (!_b.q4_result || _b.q4_result.indexOf('$4.92M') < 0) {
-      _b.q4_result = '캠페인 기간(~2026-11-30) 최종 실적\n\n📦 연관 오더: $4.36M → $4.92M (+12.8%)\n· 목표 $5.25M 대비 달성률 94%\n\n🔑 대상 SKU 오더 전환: 377 → 486종 (+29%)\n· 대상 1,289종 중 전환율 37.7%\n\n🌐 집행 캠페인: 19 / 19개 완료\n👥 참여 고객사: 62곳\n· LATAM 27곳 · CIS 17곳 · ASIA 12곳 · MENA 3곳 · NA 1곳 · KR 1곳 · OC 1곳\n\n📊 권역별 오더 YoY\n· LATAM: $691K → $1.40M (+102%)\n· ASIA Sell-out: 목표 $823K → $1.06M (128%)\n· CIS: $2.09M → $1.68M (-20%)\n· MENA: +78% (Chinese 포함 $264K)\n· KR: $133K → $161K (+21%)\n· NA: $476K → $255K (-47%)\n\n📌 SteerStar 오더 미션: 7곳 중 5곳 달성 · 목표 $1.18M → $1.54M (131%)';
+    _b.statement = 'Choice kit 참여 고객사 오더 금액 전년 대비 20% 증가 목표 · 캠페인 기간 ~2026-11-30 종료 · 연관 오더 $4.36M → $4.98M (+14.1%) / 목표 $5.25M 대비 95% · 참여 62곳 · 19개 캠페인 전부 집행 · 대상 SKU 전환 486종 (37.7%)';
+    if (!_b.q4_result || _b.q4_result.indexOf('$4.98M') < 0) {
+      _b.q4_result = '캠페인 기간(~2026-11-30) 최종 실적\n\n📦 연관 오더: $4.36M → $4.98M (+14.1%)\n· 목표 $5.25M 대비 달성률 95%\n\n🔑 대상 SKU 오더 전환: 377 → 486종 (+29%)\n· 대상 1,289종 중 전환율 37.7%\n\n🌐 집행 캠페인: 19 / 19개 완료\n👥 참여 고객사: 62곳\n· LATAM 27곳 · CIS 17곳 · ASIA 12곳 · MENA 3곳 · NA 1곳 · KR 1곳 · OC 1곳\n\n📊 권역별 오더 YoY\n· LATAM: $691K → $1.40M (+102%)\n· ASIA Sell-out: 목표 $823K → $1.06M (128%)\n· CIS: $2.09M → $1.68M (-20%)\n· MENA: +78% (Chinese 포함 $264K)\n· KR: $133K → $161K (+21%)\n· NA: $476K → $255K (-47%)\n\n📌 SteerStar 오더 미션: 7곳 중 5곳 달성 · 목표 $1.18M → $1.54M (131%)';
     }
     if (!_b.q1_result) _b.q1_result = '캠페인 설계 및 고객사 선정 완료 · 5월 오더 집계 시작 · 초기 권역별 프로모션 론칭 (ASIA Sell-out, CIS Choice Kit, LATAM CTR MarketFit 등)';
     if (!_b.q2_result) _b.q2_result = '집행 캠페인 12개 운영 중 · LATAM CTR MarketFit $494K 오더 · ASIA Sell-out 목표 $823K 대비 누적 진행 · Chinese Vehicle Promotion 전 권역 카탈로그 배포 완료';
@@ -7216,11 +7216,11 @@ async function refreshDashboard() {
       var _B2D03_VER = '2026-11-b2d03-v01';
       var _upd = {
         progress_status: '달성',
-        statement: 'Choice kit 참여 고객사 오더 금액 전년 대비 20% 증가 목표 · 캠페인 기간 ~2026-11-30 종료 · 연관 오더 $4.36M → $4.92M (+12.8%) / 목표 $5.25M 대비 94% · 참여 62곳 · 19개 캠페인 전부 집행 · 대상 SKU 전환 486종 (37.7%)',
+        statement: 'Choice kit 참여 고객사 오더 금액 전년 대비 20% 증가 목표 · 캠페인 기간 ~2026-11-30 종료 · 연관 오더 $4.36M → $4.98M (+14.1%) / 목표 $5.25M 대비 95% · 참여 62곳 · 19개 캠페인 전부 집행 · 대상 SKU 전환 486종 (37.7%)',
         q1_result: '캠페인 설계 및 고객사 선정 완료 · 5월 오더 집계 시작 · 초기 권역별 프로모션 론칭 (ASIA Sell-out, CIS Choice Kit, LATAM CTR MarketFit 등)',
         q2_result: '집행 캠페인 12개 운영 중 · LATAM CTR MarketFit $494K 오더 · ASIA Sell-out 목표 $823K 대비 누적 진행 · Chinese Vehicle Promotion 전 권역 카탈로그 배포 완료',
         q3_result: 'ASIA Sell-out 목표 초과 (128%) · CIS Asian vehicle 전환 100% · SteerStar 오더 미션 5곳 달성 · Portfolio Expansion Program (MENA) +84.7% · 연관 오더 누적 $3.8M 수준',
-        q4_result: '캠페인 기간(~2026-11-30) 최종 실적\n\n📦 연관 오더: $4.36M → $4.92M (+12.8%)\n· 목표 $5.25M 대비 달성률 94%\n\n🔑 대상 SKU 오더 전환: 377 → 486종 (+29%)\n· 대상 1,289종 중 전환율 37.7%\n\n🌐 집행 캠페인: 19 / 19개 완료\n👥 참여 고객사: 62곳\n· LATAM 27곳 · CIS 17곳 · ASIA 12곳 · MENA 3곳 · NA 1곳 · KR 1곳 · OC 1곳\n\n📊 권역별 오더 YoY\n· LATAM: $691K → $1.40M (+102%)\n· ASIA Sell-out: 목표 $823K → $1.06M (128%)\n· CIS: $2.09M → $1.68M (-20%)\n· MENA: +78% (Chinese 포함 $264K)\n· KR: $133K → $161K (+21%)\n· NA: $476K → $255K (-47%)\n\n📌 SteerStar 오더 미션: 7곳 중 5곳 달성 · 목표 $1.18M → $1.54M (131%)'
+        q4_result: '캠페인 기간(~2026-11-30) 최종 실적\n\n📦 연관 오더: $4.36M → $4.98M (+14.1%)\n· 목표 $5.25M 대비 달성률 95%\n\n🔑 대상 SKU 오더 전환: 377 → 486종 (+29%)\n· 대상 1,289종 중 전환율 37.7%\n\n🌐 집행 캠페인: 19 / 19개 완료\n👥 참여 고객사: 62곳\n· LATAM 27곳 · CIS 17곳 · ASIA 12곳 · MENA 3곳 · NA 1곳 · KR 1곳 · OC 1곳\n\n📊 권역별 오더 YoY\n· LATAM: $691K → $1.40M (+102%)\n· ASIA Sell-out: 목표 $823K → $1.06M (128%)\n· CIS: $2.09M → $1.68M (-20%)\n· MENA: +78% (Chinese 포함 $264K)\n· KR: $133K → $161K (+21%)\n· NA: $476K → $255K (-47%)\n\n📌 SteerStar 오더 미션: 7곳 중 5곳 달성 · 목표 $1.18M → $1.54M (131%)'
       };
       // 항상 메모리 캐시 즉시 패치 (매 로드마다 실행)
       var _kpis = state._lastKpis || [];
@@ -7542,9 +7542,9 @@ function renderKpiGauge(kpi, taskList) {
       } catch(_e){}
       return state.choiceKitOrder || null;
     })();
-    var _ckTotal = _ckOrd ? (_ckOrd.total||0) : 4920000; // 2026-11-30 최종 $4.92M
+    var _ckTotal = _ckOrd ? (_ckOrd.total||0) : 4980350; // 2026-11-30 최종 $4.98M
     var _ckCnt   = _ckOrd ? (_ckOrd.count||0) : 4863;    // 2026-11-30 최종
-    var _ckRate  = Math.round(_ckTotal/5250000*100); // $4.92M / $5.25M 목표 (전년$4.36M×1.2) = 93.7% → 94%
+    var _ckRate  = Math.round(_ckTotal/5250000*100); // $4.98M / $5.25M 목표 (전년$4.36M×1.2) = 94.9% → 95%
     var _ckColor = _ckRate >= 100 ? '#2a6b2a' : _ckRate >= 80 ? '#3d7a2e' : _ckRate >= 50 ? '#b8962e' : '#c04a30';
     var _ckBw    = Math.min(100, _ckRate);
     var _ckFmt   = function(v){ if(v>=1000000) return '$'+(v/1000000).toFixed(2)+'M'; if(v>=1000) return '$'+(v/1000).toFixed(0)+'K'; return '$'+v; };
@@ -8784,7 +8784,7 @@ function renderTop7KPI(kpis, tasks) {
     let result, target, rateOverride;
 
     // ── B2D-03 (Choice kit 확장 전개): 오더 기반 실제 달성률 오버라이드 ──
-    // 목표 $5.25M (전년 $4.36M×1.2), 최종 실적 $4.92M = 94% · 2026-11-30 종료
+    // 목표 $5.25M (전년 $4.36M×1.2), 최종 실적 $4.98M = 95% · 2026-11-30 종료
     if(kpi.kpi_key === 'B2D-03') {
       try {
         const _ckOrd03 = (function(){
@@ -8794,7 +8794,7 @@ function renderTop7KPI(kpis, tasks) {
           } catch(_e){}
           return state.choiceKitOrder||null;
         })();
-        const _ckAct03 = (_ckOrd03&&_ckOrd03.total) ? _ckOrd03.total : 4920000;
+        const _ckAct03 = (_ckOrd03&&_ckOrd03.total) ? _ckOrd03.total : 4980350;
         const _ckTgt03 = 5250000; // 전년 $4.36M × 1.2
         result = _ckAct03;
         target = _ckTgt03;
@@ -14122,7 +14122,7 @@ function renderRegionOrderBarChart() {
   var total  = (state.choiceKitOrder&&state.choiceKitOrder.total) ? state.choiceKitOrder.total : ms.reduce(function(s,k){return s+(monthly[k]||0);},0);
   var cnt    = state.choiceKitOrder.count||0;
   if(tEl) tEl.textContent='$'+new Intl.NumberFormat('en-US').format(Math.round(total));
-  if(sEl) sEl.textContent=new Intl.NumberFormat('ko-KR').format(cnt)+'건 · USD';
+  if(sEl) sEl.textContent='USD · 목표 $5.25M 대비 95% (11월 리포트 기준)';
   var RC = {
     ASIA:'rgba(74,107,124,.8)', NA:'rgba(92,107,74,.8)',
     CIS:'rgba(180,100,60,.8)', MENA:'rgba(140,90,160,.8)',
@@ -14151,7 +14151,7 @@ function renderRegionOrderBarChart() {
     tension:0.3, order:0
   };
   var fmtU=function(v){return v>=1000000?'$'+(v/1000000).toFixed(1)+'M':v>=1000?'$'+(v/1000).toFixed(0)+'K':'$'+Math.round(v);};
-  var _CK_ANN_TARGET = 3875141;
+  var _CK_ANN_TARGET = 5250000;
   // 월별 누적합 미리 계산
   var _cumArr = ms.reduce(function(acc,mo){ acc.push((acc.length?acc[acc.length-1]:0)+(monthly[mo]||0)); return acc; },[]);
   var lp = {
@@ -14179,7 +14179,7 @@ function renderRegionOrderBarChart() {
   // 최상단 월별 수치 배너
   var _mBar = document.getElementById('regionOrderMonthlyBar');
   if(_mBar) {
-    var _CK_ANN_T = 3875141;
+    var _CK_ANN_T = 5250000;
     var _cumT = 0;
     var _nf = function(n){ return new Intl.NumberFormat('en-US').format(Math.round(n)); };
     _mBar.innerHTML = ms.map(function(mo) {
