@@ -11795,7 +11795,7 @@ async function renderRegionOrderChart(tasks, kpis) {
           +(withOrder?oc(x.o25)+oc(x.o26)+'<td style="'+td+'color:'+rCol(oy)+'">'+fmtP(oy)+'</td>':'<td style="'+td+'color:#b0a898" colspan="3">–</td>')+(withOrder?oc(x.s25)+oc(x.s26)+'<td style="'+td+'color:'+rCol((x.s25>0)?yoy(x.s25,x.s26):null)+'">'+fmtP((x.s25>0)?yoy(x.s25,x.s26):null)+'</td>':'<td style="'+td+'color:#b0a898" colspan="3">–</td>')+'</tr>';}).join('');};
       var sumC=function(list,y){return list.reduce(function(s,x){return s+x['c'+y].t;},0);};
       var sumK=function(list,y){return list.reduce(function(s,x){return s+x['c'+y].k;},0);};
-      var ct='<details style="margin-top:8px" open><summary style="cursor:pointer;font-size:10px;font-weight:700;color:#4a4038">👥 고객사별 투입 비용 · 2025 vs 2026 ('+CMP.customers.length+'개사 · 2025 $'+Math.round(sumC(CMP.customers,25)).toLocaleString()+' / '+fmtK(sumK(CMP.customers,25))+' → 2026 $'+Math.round(sumC(CMP.customers,26)).toLocaleString()+' / '+fmtK(sumK(CMP.customers,26))+')</summary>';
+      var ct='<details style="margin-top:8px"><summary style="cursor:pointer;font-size:10px;font-weight:700;color:#4a4038">👥 고객사별 투입 비용 · 2025 vs 2026 ('+CMP.customers.length+'개사 · 2025 $'+Math.round(sumC(CMP.customers,25)).toLocaleString()+' / '+fmtK(sumK(CMP.customers,25))+' → 2026 $'+Math.round(sumC(CMP.customers,26)).toLocaleString()+' / '+fmtK(sumK(CMP.customers,26))+')</summary>';
       var _regs=[...new Set(CMP.customers.concat(CMP.codes).map(function(x){return x.region;}))].sort();
       window.__cmpFilter=function(r,btn){
         var box=btn.parentNode; box.querySelectorAll('button').forEach(function(x){x.style.background='#f0ede6';x.style.color='#6b6259';});
