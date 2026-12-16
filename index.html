@@ -11783,13 +11783,27 @@ async function renderRegionOrderChart(tasks, kpis) {
         +['2025','2026','증감'].map(function(x){return '<th style="'+th+'background:#f1e8d4">'+x+'</th>';}).join('')+'</tr>';};
       var body=function(list,withOrder){return list.map(function(x,i){
         var a=x.c25,b=x.c26,y=yoy(a.t,b.t),oy=(withOrder&&x.o25>0)?yoy(x.o25,x.o26):null;
-        return '<tr style="background:'+(i%2?'#f8f5f0':'#fdfcf9')+'"><td style="'+tdL+'font-weight:700;color:#1a1714;white-space:normal">'+x.name+' <span style="color:#b0a898;font-weight:400">'+x.code+'</span><div style="font-size:8px;color:#8a8278;font-weight:400;white-space:normal">'+a.acts.concat(b.acts).filter(function(v,j,arr){return arr.indexOf(v)===j;}).join(', ')+'</div></td><td style="'+tdL+'">'+x.region+'</td>'
+        return '<tr class="cmpRow" data-region="'+x.region+'" style="background:'+(i%2?'#f8f5f0':'#fdfcf9')+'"><td style="'+tdL+'font-weight:700;color:#1a1714;white-space:normal">'+x.name+' <span style="color:#b0a898;font-weight:400">'+x.code+'</span><div style="font-size:8px;color:#8a8278;font-weight:400;white-space:normal">'+a.acts.concat(b.acts).filter(function(v,j,arr){return arr.indexOf(v)===j;}).join(', ')+'</div></td><td style="'+tdL+'">'+x.region+'</td>'
           +cell(a.t,a.k)+cell(b.t,b.k)+'<td style="'+td+'color:'+costCol(y)+'">'+fmtP(y)+'</td>'
           +cell(a.p,0,'#f0f7ff')+cell(b.p,0,'#f0f7ff')+cell(a.s,0,'#e6f1fb')+cell(b.s,0,'#e6f1fb')
           +(withOrder?oc(x.o25)+oc(x.o26)+'<td style="'+td+'color:'+rCol(oy)+'">'+fmtP(oy)+'</td>':'<td style="'+td+'color:#b0a898" colspan="3">–</td>')+'</tr>';}).join('');};
       var sumC=function(list,y){return list.reduce(function(s,x){return s+x['c'+y].t;},0);};
       var sumK=function(list,y){return list.reduce(function(s,x){return s+x['c'+y].k;},0);};
       var ct='<details style="margin-top:8px" open><summary style="cursor:pointer;font-size:10px;font-weight:700;color:#4a4038">👥 고객사별 투입 비용 · 2025 vs 2026 ('+CMP.customers.length+'개사 · 2025 $'+Math.round(sumC(CMP.customers,25)).toLocaleString()+' / '+fmtK(sumK(CMP.customers,25))+' → 2026 $'+Math.round(sumC(CMP.customers,26)).toLocaleString()+' / '+fmtK(sumK(CMP.customers,26))+')</summary>';
+      var _regs=[...new Set(CMP.customers.concat(CMP.codes).map(function(x){return x.region;}))].sort();
+      window.__cmpFilter=function(r,btn){
+        var box=btn.parentNode; box.querySelectorAll('button').forEach(function(x){x.style.background='#f0ede6';x.style.color='#6b6259';});
+        btn.style.background='#4a4038';btn.style.color='#fff';
+        var det=box.closest('details'); var vis=0;
+        det.querySelectorAll('tr.cmpRow').forEach(function(tr){var on=(r==='ALL'||tr.getAttribute('data-region')===r);tr.style.display=on?'':'none';});
+        det.querySelectorAll('table').forEach(function(tb){var n=0;tb.querySelectorAll('tr.cmpRow').forEach(function(tr){if(tr.style.display!=='none')n++;});tb.setAttribute('data-n',n);});
+        var cnt=det.querySelector('.cmpCount'); if(cnt){var m=0;det.querySelectorAll('tr.cmpRow').forEach(function(tr){if(tr.style.display!=='none')m++;});cnt.textContent=(r==='ALL'?'전체':r)+' · '+m+'행 표시';}
+      };
+      var _bs='font-size:9px;border:1px solid #d4cec5;border-radius:10px;padding:2px 9px;cursor:pointer;margin-right:4px;';
+      ct+='<div style="margin:8px 0 2px;display:flex;align-items:center;flex-wrap:wrap;gap:2px"><span style="font-size:9px;color:#8a8278;margin-right:6px">지역 필터</span>'
+        +'<button onclick="__cmpFilter(\'ALL\',this)" style="'+_bs+'background:#4a4038;color:#fff">전체</button>'
+        +_regs.map(function(r){return '<button onclick="__cmpFilter(\''+r+'\',this)" style="'+_bs+'background:#f0ede6;color:#6b6259">'+r+'</button>';}).join('')
+        +'<span class="cmpCount" style="font-size:9px;color:#8a8278;margin-left:6px"></span></div>';
       ct+='<table style="width:100%;border-collapse:collapse;margin-top:6px"><thead>'+hd('고객사')+'</thead><tbody>'+body(CMP.customers,true)+'</tbody></table>';
       ct+='<div style="font-size:8px;color:#8a8278;margin-top:4px;line-height:1.5">비용 출처 마케팅 활동등록부 비용내역(2026은 등록부에 입력된 건만) · 원화는 등록부 금액(KRW) 그대로 · CK 연관 오더는 choicekit 캠페인 연관 오더(cust_delta, 2025 vs 2026), 대상 외 고객사는 – · 같은 고객이 여러 프로그램에 속하면 합산</div>';
       ct+='<div style="font-size:10px;font-weight:700;color:#4a4038;margin:10px 0 4px">🏷 마케팅 코드(법인·전시 공통 계정) · 2025 $'+Math.round(sumC(CMP.codes,25)).toLocaleString()+' / '+fmtK(sumK(CMP.codes,25))+' → 2026 $'+Math.round(sumC(CMP.codes,26)).toLocaleString()+' / '+fmtK(sumK(CMP.codes,26))+'</div>';
