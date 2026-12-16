@@ -1404,6 +1404,10 @@ try {
 })();
 </script>
 <script>
+// ── 2025 마케팅 비용 (마케팅 활동등록부 · 비용내역 USD 환산) ──
+window.__COST_2025 = {"year":2025,"total":283227.9,"n":88,"byRegion":{"ASIA":{"total":14450.66,"promo":345.32,"ss":13959.58},"CIS":{"total":14254.1,"promo":0.0,"ss":13946.32},"EUROPE":{"total":15104.25,"promo":0.0,"ss":13984.39},"GLOBAL":{"total":27402.65,"promo":20802.94,"ss":6599.71},"LATAM":{"total":36457.92,"promo":0.0,"ss":7094.42},"MENA":{"total":155763.36,"promo":0.0,"ss":14019.16},"NA":{"total":19794.96,"promo":0.0,"ss":11522.78}},"byClass":{"SteerStar":81126.36,"마케팅 프로모션":21148.26,"전시회A(CTR 부스 미팅)":102499.73,"전시회B(고객 전시 지원)":2676.55,"테크세미나(고객 주최)":1119.86,"현지 마케팅 지원":73460.35,"홍보물":1196.79},"customers":[{"code":"200453","name":"NEW EAST GENERAL TRADING","region":"MENA","country":"United Arab Emirates : UAE","total":37705.16,"promo":0.0,"ss":0.0,"acts":["Co-funded Marketing (ME)","Promotional Materials"]},{"code":"200443","name":"UNIVERSAL DE REPUESTOS","region":"LATAM","country":"Colombia","total":15671.38,"promo":0.0,"ss":0.0,"acts":["Co-funded Marketing (LATAM)"]},{"code":"287557","name":"APW","region":"NA","country":"USA","total":11522.78,"promo":0.0,"ss":11522.78,"acts":["SteerStar"]},{"code":"288404","name":"ENTREPOSTO COMERCIAL LDA","region":"MENA","country":"Mozambique","total":7469.17,"promo":0.0,"ss":7011.46,"acts":["Promotional Materials","SteerStar"]},{"code":"200403","name":"CLUTCHES DE GUATEMALA","region":"LATAM","country":"Guatemala","total":7094.42,"promo":0.0,"ss":7094.42,"acts":["SteerStar"]},{"code":"288317","name":"LIAKOPOULOS COMMERCIAL & INDUSTRIAL SA (288317)","region":"EUROPE","country":"Greece","total":7011.23,"promo":0.0,"ss":7011.23,"acts":["SteerStar"]},{"code":"202000","name":"Diamond Auto Spare Parts","region":"MENA","country":"Oman","total":7007.7,"promo":0.0,"ss":7007.7,"acts":["SteerStar"]},{"code":"288352","name":"GP Mobility Public Company Limited","region":"ASIA","country":"Thailand","total":7000.95,"promo":0.0,"ss":7000.95,"acts":["SteerStar"]},{"code":"200467","name":"GBS S.R.L.","region":"EUROPE","country":"Moldova","total":6973.16,"promo":0.0,"ss":6973.16,"acts":["SteerStar"]},{"code":"287553","name":"AUTOTRADE KZ","region":"CIS","country":"Kazakhstan","total":6973.16,"promo":0.0,"ss":6973.16,"acts":["SteerStar"]},{"code":"289070","name":"DRIVE MOTORS LLC","region":"CIS","country":"Armenia","total":6973.16,"promo":0.0,"ss":6973.16,"acts":["SteerStar"]},{"code":"200371","name":"MAST MOTORING AUTOPARTS SOLUTIONS AND","region":"ASIA","country":"Vietnam","total":6958.63,"promo":0.0,"ss":6958.63,"acts":["SteerStar"]},{"code":"288457","name":"NEW EAST (288457)","region":"MENA","country":"Saudi Arabia","total":6657.8,"promo":0.0,"ss":0.0,"acts":["Co-funded Marketing (ME)"]},{"code":"200358","name":"RP INTERNATIONAL GROUP INC","region":"LATAM","country":"Panama","total":5685.0,"promo":0.0,"ss":0.0,"acts":["Co-funded Marketing (LATAM)"]},{"code":"289029","name":"Lordco Auto Parts","region":"NA","country":"Canada","total":2676.55,"promo":0.0,"ss":0.0,"acts":["Lordco Trade Show"]},{"code":"200342","name":"TEGETA  RETAIL LLC","region":"EUROPE","country":"Georgia","total":1119.86,"promo":0.0,"ss":0.0,"acts":["Tech Seminar"]},{"code":"290057","name":"ZENTER PARTS (290057)","region":"MENA","country":"South Africa","total":369.54,"promo":0.0,"ss":0.0,"acts":["Promotional Materials"]},{"code":"200241","name":"CHUAN LAM AUTO SUPPLY","region":"ASIA","country":"Philippines","total":345.32,"promo":345.32,"ss":0.0,"acts":["Free Replacement Event"]}],"codes":[{"code":"916002","name":"Exhibition(UAE)","region":"MENA","country":"United Arab Emirates : UAE","total":96553.99,"promo":0.0,"ss":0.0,"acts":["Automechanika Dubai"]},{"code":"910001","name":"Global Marketing","region":"GLOBAL","country":"Global","total":27402.65,"promo":20802.94,"ss":6599.71,"acts":["Choice Kit Promotion","SteerStar"]},{"code":"912002","name":"CL Marketing","region":"LATAM","country":"Chile","total":8007.12,"promo":0.0,"ss":0.0,"acts":["Media Execution"]},{"code":"911002","name":"Exhibition(US)","region":"NA","country":"United States","total":5595.63,"promo":0.0,"ss":0.0,"acts":["AAPEX","AWDA","Media Execution"]},{"code":"914002","name":"KZ Marketing","region":"CIS","country":"Kazakhstan","total":307.78,"promo":0.0,"ss":0.0,"acts":["Automechanika Astana"]},{"code":"918002","name":"Exhibition(VN)","region":"ASIA","country":"Vietnam","total":145.76,"promo":0.0,"ss":0.0,"acts":["Automechanika Ho Chi Minh City"]}],"updated":"2026-12-16"};
+</script>
+<script>
 // ── 팀 비용 집행 내역 (2026 실적) TextDecoder 방식 ──
 (function(){
   try {
@@ -11713,6 +11717,55 @@ async function renderRegionOrderChart(tasks, kpis) {
   h+='<td style="'+tdS+';text-align:right;font-weight:800;color:'+rCol(totPromoRoi)+'">'+fmtP(totPromoRoi)+'</td>';
   h+='</tr></tbody></table>';
     h+='<div style="text-align:right;font-size:8px;color:#b0a898;margin-top:4px">ROMI=(매출−집행)/집행 · KRW÷1,502 · CK예산: 법인/지사 광고선전비 (Promo+BizRewards) · ASEAN=호주+한국 포함</div>';
+  // ── 2025 전년 비교: 지역별 비용 · CK(프로모션/SteerStar) 비용 · 고객사별 투입 비용 ──
+  try {
+    var C25 = window.__COST_2025;
+    if(C25) {
+      var _tc26=null; try{_tc26=JSON.parse(sessionStorage.getItem('team_cost_2026')||'null');}catch(_e){}
+      var r26={}; // region -> {tot,promo,ss}
+      (_tc26||[]).forEach(function(x){
+        var rk=_normRegion(x.region||'GLOBAL'); var u=(x.amount||0)/_KRW_USD;
+        var o=r26[rk]||(r26[rk]={tot:0,promo:0,ss:0}); o.tot+=u;
+        if(x.mapped==='프로모션') o.promo+=u; else if(x.mapped==='앰배서더') o.ss+=u;
+      });
+      var keys=new Set(Object.keys(C25.byRegion).concat(Object.keys(r26)));
+      var rr=[...keys].map(function(k){var a=C25.byRegion[k]||{total:0,promo:0,ss:0},b=r26[k]||{tot:0,promo:0,ss:0};return {k:k,t25:a.total,p25:a.promo,s25:a.ss,t26:b.tot,p26:b.promo,s26:b.ss};});
+      rr.sort(function(a,b){return (b.t25+b.t26)-(a.t25+a.t26);});
+      var sum=function(f){return rr.reduce(function(s,d){return s+f(d);},0);};
+      var u=function(v){return Math.abs(v)>=1?'$'+Math.round(v).toLocaleString():'–';};
+      var yoy=function(a,b){return a>0?((b-a)/a*100):null;};
+      var th='padding:4px 5px;font-size:9px;font-weight:700;color:#4a4038;white-space:nowrap;border-bottom:2px solid #c8c4bc;text-align:right;';
+      var td='padding:3px 5px;font-size:9.5px;border-bottom:1px solid #f0ede6;white-space:nowrap;text-align:right;';
+      var t='<div style="margin-top:14px;padding-top:12px;border-top:1px solid #f0ede6">';
+      t+='<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px"><div style="font-size:10px;font-weight:700;color:#4a4038">📅 2025 전년 비교 · 지역별 비용 / CK 오더 비용 (프로모션 + SteerStar)</div><div style="font-size:8px;color:#b0a898">단위 USD · 2026은 집행 내역 KRW÷'+_KRW_USD+' 환산</div></div>';
+      t+='<table style="width:100%;border-collapse:collapse"><thead><tr>';
+      t+='<th style="'+th+'background:#e8e4dc;text-align:left">지역</th><th style="'+th+'background:#e8e4dc">2025 총비용</th><th style="'+th+'background:#e8e4dc">2026 총집행</th><th style="'+th+'background:#e8e4dc">증감</th>';
+      t+='<th style="'+th+'background:#cce0f5">25 프로모션</th><th style="'+th+'background:#cce0f5">25 SteerStar</th><th style="'+th+'background:#cce0f5">25 CK합</th>';
+      t+='<th style="'+th+'background:#d8edd8">26 프로모션</th><th style="'+th+'background:#d8edd8">26 SteerStar</th><th style="'+th+'background:#d8edd8">26 CK합</th><th style="'+th+'background:#d8edd8">CK 증감</th></tr></thead><tbody>';
+      var row=function(d,bold){
+        var c25=d.p25+d.s25,c26=d.p26+d.s26,y1=yoy(d.t25,d.t26),y2=yoy(c25,c26);
+        var w=bold?'font-weight:800;':'';
+        return '<td style="'+td+w+'text-align:left;color:#1a1714">'+d.k+'</td><td style="'+td+w+'">'+u(d.t25)+'</td><td style="'+td+w+'">'+u(d.t26)+'</td><td style="'+td+w+'color:'+rCol(y1===null?null:-y1)+'">'+fmtP(y1)+'</td>'
+          +'<td style="'+td+w+'background:#f0f7ff">'+u(d.p25)+'</td><td style="'+td+w+'background:#f0f7ff">'+u(d.s25)+'</td><td style="'+td+w+'background:#f0f7ff;color:#4a6b7c">'+u(c25)+'</td>'
+          +'<td style="'+td+w+'background:#f3faf3">'+u(d.p26)+'</td><td style="'+td+w+'background:#f3faf3">'+u(d.s26)+'</td><td style="'+td+w+'background:#f3faf3;color:#2a6b3a">'+u(c26)+'</td><td style="'+td+w+'color:'+rCol(y2===null?null:-y2)+'">'+fmtP(y2)+'</td>';
+      };
+      rr.forEach(function(d,i){t+='<tr style="background:'+(i%2?'#f8f5f0':'#fdfcf9')+'">'+row(d,false)+'</tr>';});
+      var tot={k:'합계',t25:sum(function(d){return d.t25;}),t26:sum(function(d){return d.t26;}),p25:sum(function(d){return d.p25;}),s25:sum(function(d){return d.s25;}),p26:sum(function(d){return d.p26;}),s26:sum(function(d){return d.s26;})};
+      t+='<tr style="background:#e8e4dc;border-top:2px solid #c8c4bc">'+row(tot,true)+'</tr></tbody></table>';
+      t+='<div style="font-size:8px;color:#8a8278;margin-top:4px;line-height:1.5">증감 색: 비용이 줄면 초록, 늘면 빨강 · 2025 출처 마케팅 활동등록부(비용내역 '+C25.n+'건, 총 $'+Math.round(C25.total).toLocaleString()+') · 2025 프로모션 = 마케팅 프로모션(Choice Kit, Free Replacement), SteerStar = 앰배서더 활동비·웰컴키트 · 2026 프로모션 = 집행 내역 프로모션, SteerStar = 앰배서더</div>';
+      // 고객사별 투입 비용
+      var ct='<details style="margin-top:8px"><summary style="cursor:pointer;font-size:10px;font-weight:700;color:#4a4038">👥 고객사별 2025 투입 비용 ('+C25.customers.length+'개사 · $'+Math.round(C25.customers.reduce(function(s,x){return s+x.total;},0)).toLocaleString()+')</summary>';
+      ct+='<table style="width:100%;border-collapse:collapse;margin-top:6px"><thead><tr><th style="'+th+'background:#e8e4dc;text-align:left">고객사</th><th style="'+th+'background:#e8e4dc;text-align:left">지역</th><th style="'+th+'background:#e8e4dc">투입 비용</th><th style="'+th+'background:#cce0f5">프로모션</th><th style="'+th+'background:#cce0f5">SteerStar</th><th style="'+th+'background:#e8e4dc;text-align:left">활동</th></tr></thead><tbody>';
+      C25.customers.forEach(function(x,i){ct+='<tr style="background:'+(i%2?'#f8f5f0':'#fdfcf9')+'"><td style="'+td+'text-align:left;font-weight:700;color:#1a1714;white-space:normal">'+x.name+' <span style="color:#b0a898;font-weight:400">'+x.code+'</span></td><td style="'+td+'text-align:left">'+x.region+(x.country&&x.country!=='Global'?' · '+x.country:'')+'</td><td style="'+td+'font-weight:700">'+u(x.total)+'</td><td style="'+td+'background:#f0f7ff">'+u(x.promo)+'</td><td style="'+td+'background:#f0f7ff">'+u(x.ss)+'</td><td style="'+td+'text-align:left;white-space:normal;color:#6b6259">'+x.acts.join(', ')+'</td></tr>';});
+      ct+='</tbody></table>';
+      ct+='<div style="font-size:10px;font-weight:700;color:#4a4038;margin:10px 0 4px">🏷 마케팅 코드(법인·전시 공통 계정) 2025 비용 · $'+Math.round(C25.codes.reduce(function(s,x){return s+x.total;},0)).toLocaleString()+'</div>';
+      ct+='<table style="width:100%;border-collapse:collapse"><thead><tr><th style="'+th+'background:#e8e4dc;text-align:left">계정</th><th style="'+th+'background:#e8e4dc;text-align:left">지역</th><th style="'+th+'background:#e8e4dc">비용</th><th style="'+th+'background:#cce0f5">프로모션</th><th style="'+th+'background:#cce0f5">SteerStar</th><th style="'+th+'background:#e8e4dc;text-align:left">활동</th></tr></thead><tbody>';
+      C25.codes.forEach(function(x,i){ct+='<tr style="background:'+(i%2?'#f8f5f0':'#fdfcf9')+'"><td style="'+td+'text-align:left;font-weight:700;color:#1a1714">'+x.name+' <span style="color:#b0a898;font-weight:400">'+x.code+'</span></td><td style="'+td+'text-align:left">'+x.region+'</td><td style="'+td+'font-weight:700">'+u(x.total)+'</td><td style="'+td+'background:#f0f7ff">'+u(x.promo)+'</td><td style="'+td+'background:#f0f7ff">'+u(x.ss)+'</td><td style="'+td+'text-align:left;white-space:normal;color:#6b6259">'+x.acts.join(', ')+'</td></tr>';});
+      ct+='</tbody></table></details>';
+      el.innerHTML = h + t + ct + '</div>';
+      return;
+    }
+  } catch(_e25) { console.warn('[Cost2025] 렌더 실패:', _e25); }
   el.innerHTML = h;
 }
 
