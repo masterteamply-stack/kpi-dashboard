@@ -12088,6 +12088,7 @@ function switchTrendView(mode) {
 }
 
 
+window.__M25={"usd": [4629, 0, 15283, 3933, 0, 52597, 19328, 231, 356, 17433, 38059, 131378], "krw": [6814575, 0, 22151108, 5626400, 0, 71810978, 26985920, 321200, 500000, 24997276, 55308995, 192520728], "cnt": [2, 0, 7, 7, 0, 8, 1, 2, 1, 13, 17, 30]};
 function renderActivityTrendChart(tasks) {
   const ctx = document.getElementById('activityTrendChart');
   if(!ctx) return;
@@ -12198,6 +12199,13 @@ function renderActivityTrendChart(tasks) {
     tension: .3,
     yAxisID: 'y2',
   });
+  // 전년(2025) 월별 집행비 (등록부 비용내역 기준, 필터 미적용)
+  var _m25=window.__M25&&window.__M25.krw||[];
+  var prevSpend=new Array(len).fill(0);
+  _m25.forEach(function(v,i){var ix=isMonth?i:Math.floor(i/3);prevSpend[ix]+=v;});
+  if(!_filterType){
+    datasets.push({type:'line',label:'2025 집행비',data:prevSpend,borderColor:'#8a8278',borderWidth:2,pointRadius:2.5,pointBackgroundColor:'#8a8278',fill:false,tension:.3,borderDash:[5,4],yAxisID:'y2'});
+  }
   // 배정 예산 (선, y축 오른쪽)
   if(totalBudget.some(function(v){return v>0;})){
     datasets.push({
@@ -12311,7 +12319,7 @@ function renderActivityTrendChart(tasks) {
     var totalPlan = totalBudget.reduce(function(s,v){return s+v;},0);
     var totalSpendAll = totalSpend.reduce(function(s,v){return s+v;},0);
     var totalCntAll  = totalCount.reduce(function(s,v){return s+v;},0);
-    var cumSpend = 0;
+    var cumSpend = 0, cumPrev = 0;
     var fmtS = function(v){ return v>=100000000?(v/100000000).toFixed(1)+'억':v>=10000000?(v/10000000).toFixed(1)+'천만':v>=10000?Math.round(v/10000)+'만':''; };
     var cols = (isMonth ? labels : labels).map(function(lbl, xi){
       var isFuture = xi > _curMoIdx;
@@ -12320,6 +12328,8 @@ function renderActivityTrendChart(tasks) {
       var plan  = totalBudget[xi]||0;
       if(!isFuture) cumSpend += spend;
       var cumRate = (!isFuture && totalPlan>0) ? Math.round(cumSpend/totalPlan*100) : null;
+      var pv = _filterType?0:(prevSpend[xi]||0);
+      if(!isFuture) cumPrev += pv;
       var rc = cumRate===null?'#8a8278':cumRate>=80?'#c0392b':cumRate>=50?'#c17f3a':'#2a7c2a';
       var bg = isFuture ? 'background:#f8f8f8;' : '';
       return '<div style="text-align:center;flex:1;min-width:0;padding:3px 2px;border-right:1px solid #f0ede6;'+bg+'">'
@@ -12328,6 +12338,7 @@ function renderActivityTrendChart(tasks) {
             ? '<div style="font-size:10px;color:#dedad2">–</div>'
             : (cnt>0?'<div style="font-size:10px;font-weight:700;color:#1a1714">'+cnt+'건</div>':'<div style="font-size:10px;color:#c8c4bc">–</div>'))
         + (!isFuture&&spend>0?'<div style="font-size:9px;color:#9e4a3a">'+fmtS(spend)+'</div>':'')
+        + (!_filterType&&pv>0?'<div style="font-size:9px;color:#8a8278">전년 '+fmtS(pv)+'</div>':(!_filterType?'<div style="font-size:9px;color:#c8c4bc">전년 –</div>':''))
         + (cumRate!==null?'<div style="font-size:9px;font-weight:700;color:'+rc+'">누적'+cumRate+'%</div>':'')
         + '</div>';
     });
@@ -12338,6 +12349,7 @@ function renderActivityTrendChart(tasks) {
       + '<div style="display:flex;justify-content:space-between;padding:5px 10px;font-size:10px;color:#5a5048">'
       + '<span>연간 총 <b>'+totalCntAll+'건</b></span>'
       + '<span>집행 <b style="color:#9e4a3a">'+fmtS(totalSpendAll)+'</b></span>'
+      + (!_filterType?'<span>전년 동기 <b style="color:#8a8278">'+fmtS(cumPrev)+'</b>'+(cumPrev>0?' ('+(totalSpendAll>=cumPrev?'+':'')+Math.round((totalSpendAll/cumPrev-1)*100)+'%)':'')+'</span>':'')
       + (totalPlan>0?'<span>예산 대비 <b style="color:'+(totalPlan>0?rateColor(Math.round(totalSpendAll/totalPlan*100)):'#8a8278')+'">'+(totalPlan>0?Math.round(totalSpendAll/totalPlan*100)+'%':'–')+'</b></span>':'')
       + '</div>'
       + '</div>';
