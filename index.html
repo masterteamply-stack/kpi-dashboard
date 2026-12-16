@@ -1601,7 +1601,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <section style="margin-bottom:18px">
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-        <h3 style="margin-bottom:0">마케팅 활동 예산 & 추이</h3>
+        <h3 style="margin-bottom:0">마케팅 활동 예산 · 추이 · 지역 ROI <span style="font-size:10px;font-weight:500;color:#8a8278;margin-left:6px">통합 보기</span></h3>
         <div style="display:flex;align-items:center;gap:8px">
           <div class="trend-toggle">
             <button class="trend-btn active" id="trendBtnM" onclick="switchTrendView('month')">월별</button>
@@ -1610,6 +1610,8 @@ document.addEventListener('DOMContentLoaded', function() {
           <button class="panel-collapse-btn" onclick="togglePanel('actPanel',this)">−</button>
         </div>
       </div>
+      <div id="mixKpiStrip" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px"></div>
+      <div id="mixRegionBar" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:14px;padding:6px 8px;background:#faf8f4;border:1px solid #ede9e2;border-radius:8px"></div>
       <div id="actContent" class="panel-content">
         <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start">
           <!-- 좌: 유형별 예산/집행 목록 -->
@@ -1628,13 +1630,9 @@ document.addEventListener('DOMContentLoaded', function() {
             <div id="_costDetailTable" style="display:none"></div>
           </div>
         </div>
-    </div>
-  </section>
-
-  <section class="row-full">
-    <div class="panel">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-        <h3 style="margin-bottom:0">HQ 지역별 마케팅 ROI 분석</h3>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;padding-top:14px;border-top:2px solid #ede9e2">
+        <div style="font-size:12px;font-weight:800;color:#1a1714">HQ 지역별 마케팅 ROI 분석 <span style="font-size:10px;font-weight:500;color:#8a8278">· 2025 vs 2026, 위 지역 선택과 연동</span></div>
         <button class="panel-collapse-btn" onclick="togglePanel('regionPanel',this)">−</button>
       </div>
       <div id="regionContent" class="panel-content">
@@ -11650,6 +11648,7 @@ async function renderRegionOrderChart(tasks, kpis) {
     if(rev>0||spK>0||ckA>0||ckB>0||ckSp>0) rows.push({r,rev,spK,ckA,ckB,ckSp});
   }
   var _rf=(state.filters&&state.filters.region&&state.filters.region!=='all')?state.filters.region.toUpperCase():null;
+  if(window._mixRegion) _rf=window._mixRegion.toUpperCase();
   if(_rf) rows=rows.filter(function(d){return d.r.toUpperCase()===_rf;});
   rows.sort(function(a,b){return b.rev-a.rev;});
 
@@ -11772,7 +11771,6 @@ async function renderRegionOrderChart(tasks, kpis) {
       rr.forEach(function(d,i){t+='<tr style="background:'+(i%2?'#f8f5f0':'#fdfcf9')+'">'+row(d,false)+'</tr>';});
       var tot={k:'합계',t25:sum(function(d){return d.t25;}),t26:sum(function(d){return d.t26;}),p25:sum(function(d){return d.p25;}),s25:sum(function(d){return d.s25;}),p26:sum(function(d){return d.p26;}),s26:sum(function(d){return d.s26;}),rev:sum(function(d){return d.rev;}),rev25:sum(function(d){return d.rev25;}),spK:totSp};
       t+='<tr style="background:#e8e4dc;border-top:2px solid #c8c4bc">'+row(tot,true)+'</tr></tbody></table>';
-      t+='<div style="font-size:8px;color:#8a8278;margin-top:4px;line-height:1.5">비용 증감은 줄면 초록, 늘면 빨강 · 2025 출처 HQ 마케팅커뮤니케이션팀 전표 원장('+C25.n+'건, 정부과제 수출바우처·KOTRA 정산 제외 순액 $'+Math.round(C25.total).toLocaleString()+', KRW÷1,502) · 2025 프로모션 = 마케팅 프로모션(Choice Kit, Free Replacement), SteerStar = 앰배서더 활동비·웰컴키트 · 2026 프로모션 = 집행 내역 프로모션, SteerStar = 앰배서더 · 매출 = AM Sales Dashboard(2026-12-11 빌드) 직거래·내부거래 제외·USD, 2026 1~11월 vs 2025 동기간 · 중동+아프리카=MENA, Asia&amp;Pacific(+K-DI)=ASIA, Domestic=KOREA · 2026 총비용과 HQ 집행비는 같은 기준(집행 내역 양수 건, 환입·음수 제외)이라 같은 금액 · ROMI=(매출−HQ 집행비)/HQ 집행비</div>';
       if(window.__LEDGER25){
         var _bc=window.__LEDGER25.bc,_bt=Object.keys(_bc).reduce(function(x,y){return x+_bc[y];},0);
         t+='<div style="margin-top:8px;font-size:10px;font-weight:700;color:#4a4038">2025 활동별 집행 (원장 기준)</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">';
@@ -12096,6 +12094,45 @@ function switchTrendView(mode) {
 }
 
 
+window._mixRegion=null;
+function _nrg(r){r=String(r||'GLOBAL').toUpperCase();return r==='EU'?'EUROPE':r==='SEA'?'ASIA':(r==='OCE'||r==='KR')?'KOREA':r;}
+function _mixSetRegion(r){
+  window._mixRegion=(r==='ALL')?null:r;
+  try{ renderMixHeader(); }catch(e){}
+  try{ renderActivityTrendChart(state._lastKpiTasks||state.tasks||[]); }catch(e){}
+  try{ renderRegionOrderChart(state._lastKpiTasks||state.tasks||[], state._lastKpis||[]).catch(function(){}); }catch(e){}
+}
+function renderMixHeader(){
+  var strip=document.getElementById('mixKpiStrip'), bar=document.getElementById('mixRegionBar');
+  if(!strip||!bar) return;
+  var _nr=function(r){r=String(r||'GLOBAL').toUpperCase();return r==='EU'?'EUROPE':r==='SEA'?'ASIA':(r==='OCE'||r==='KR')?'KOREA':r;}; var rg=window._mixRegion, tc=null; try{tc=JSON.parse(sessionStorage.getItem('team_cost_2026')||'null');}catch(e){}
+  tc=tc||[];
+  var sp26=0, byType={};
+  tc.forEach(function(x){ if((x.amount||0)<=0) return; if(rg && _nr(x.region||'GLOBAL')!==rg) return; sp26+=x.amount; if(x.mapped) byType[x.mapped]=(byType[x.mapped]||0)+x.amount; });
+  var L=window.__LEDGER25, sp25=0;
+  if(L){ L.rows.forEach(function(r){ if(r[4]==='정부과제') return; var w=rg?((r[3]||{})[rg]||0):1; sp25+=r[1]*w; }); }
+  var rev=(window.__COST_CMP&&window.__COST_CMP.rev)||{}, r25=0, r26=0;
+  Object.keys(rev).forEach(function(k){ if(rg && k!==rg) return; r25+=rev[k][0]||0; r26+=rev[k][1]||0; });
+  var bud=0; try{ var bm=JSON.parse(sessionStorage.getItem('budget_plan_monthly')||'null'); if(bm&&!rg) Object.keys(bm).forEach(function(t){Object.keys(bm[t]).forEach(function(m){bud+=bm[t][m]||0;});}); }catch(e){}
+  var romi=(sp26>0&&r26>0)?((r26-sp26/1502)/(sp26/1502)*100):null;
+  var top=Object.keys(byType).sort(function(a,b){return byType[b]-byType[a];})[0];
+  var fk=function(v){return v>=1e8?'₩'+(v/1e8).toFixed(1)+'억':v>=1e4?'₩'+Math.round(v/1e4).toLocaleString()+'만':'₩'+Math.round(v);};
+  var fm=function(v){return v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+Math.round(v/1e3)+'K':'$'+Math.round(v);};
+  var yoy=function(a,b){return a>0?Math.round((b-a)/a*100):null;};
+  var yc=function(v,costLike){return v===null?'#8a8278':(costLike?(v<=0?'#2a7c2a':'#c0392b'):(v>=0?'#2a7c2a':'#c0392b'));};
+  var ys=function(v){return v===null?'–':(v>0?'+':'')+v+'%';};
+  var card=function(lbl,val,sub,col){return '<div style="border:1px solid #ede9e2;border-radius:8px;padding:8px 10px;background:#fff"><div style="font-size:9px;color:#8a8278;font-weight:700;letter-spacing:.04em">'+lbl+'</div><div style="font-size:17px;font-weight:800;color:#1a1714;margin-top:2px">'+val+'</div><div style="font-size:9.5px;margin-top:1px;color:'+(col||'#6b6259')+'">'+sub+'</div></div>';};
+  var y1=yoy(sp25,sp26/1), y2=yoy(r25,r26);
+  strip.innerHTML=
+    card((rg||'전체')+' · 2026 집행',fk(sp26),'전년 '+fk(sp25)+' · '+ys(y1),yc(y1,true))
+   +card('배정 예산 소진',bud>0?Math.round(sp26/bud*100)+'%':'–',bud>0?fk(sp26)+' / '+fk(bud):(rg?'예산은 권역 구분 없음':'예산 미입력'),'#6b6259')
+   +card('매출 (1~11월)',fm(r26),'전년 '+fm(r25)+' · '+ys(y2),yc(y2,false))
+   +card('ROMI',romi===null?'–':(romi>0?'+':'')+Math.round(romi).toLocaleString()+'%','매출 대비 HQ 집행 기준','#6b6259')
+   +card('최다 집행 활동',top||'–',top?fk(byType[top])+' ('+Math.round(byType[top]/sp26*100)+'%)':'','#6b6259');
+  var regs=['ALL','GLOBAL','ASIA','CIS','EUROPE','LATAM','MENA','NA','KOREA','RUS'];
+  bar.innerHTML='<span style="font-size:10px;font-weight:700;color:#4a4038;margin-right:6px">지역 선택</span>'+regs.map(function(r){var on=(r==='ALL'?!rg:rg===r);return '<button onclick="_mixSetRegion(\''+r+'\')" style="font-size:10px;border:1px solid #d4cec5;border-radius:12px;padding:3px 11px;cursor:pointer;background:'+(on?'#4a4038':'#fff')+';color:'+(on?'#fff':'#6b6259')+'">'+(r==='ALL'?'전체':r)+'</button>';}).join('')+'<span style="font-size:9px;color:#8a8278;margin-left:8px">선택 시 월별 추이·집행률·지역 ROI 표가 함께 필터됩니다</span>';
+}
+window.addEventListener('load',function(){[1500,4000,8000].forEach(function(t){setTimeout(function(){try{renderMixHeader();}catch(e){}},t);});});
 window.__M25={"usd": [4629, 0, 15283, 3933, 0, 52597, 19328, 231, 356, 17433, 38059, 131378], "krw": [6814575, 0, 22151108, 5626400, 0, 71810978, 26985920, 321200, 500000, 24997276, 55308995, 192520728], "cnt": [2, 0, 7, 7, 0, 8, 1, 2, 1, 13, 17, 30]};
 function renderActivityTrendChart(tasks) {
   const ctx = document.getElementById('activityTrendChart');
@@ -12135,6 +12172,7 @@ function renderActivityTrendChart(tasks) {
     _tcTrend.forEach(function(r){
       if(r.amount<=0) return;
       if(_filterType && r.mapped !== _filterType) return; // 유형 필터
+      if(window._mixRegion && _nrg(r.region)!==window._mixRegion) return;
       var _mo=parseInt((r.mo||'2026-00').split('-')[1]||'0')-1;
       var _idx=isMonth?_mo:Math.floor(_mo/3);
       if(_idx>=0&&_idx<len) totalSpend[_idx]+=r.amount;
@@ -12146,7 +12184,7 @@ function renderActivityTrendChart(tasks) {
   console.log('[BudgetChart] _budgetMonthlyT:', JSON.stringify(_budgetMonthlyT));
   console.log('[BudgetChart] _filterType:', _filterType, 'isMonth:', isMonth, 'len:', len);
   const totalBudget=new Array(len).fill(0);
-  if(_budgetMonthlyT){
+  if(_budgetMonthlyT && !window._mixRegion){
     Object.keys(_budgetMonthlyT).forEach(function(tp){
       if(_filterType && tp !== _filterType) return; // 유형 필터
       Object.keys(_budgetMonthlyT[tp]).forEach(function(mo){
@@ -12209,6 +12247,7 @@ function renderActivityTrendChart(tasks) {
   });
   // 전년(2025) 월별 집행비 (등록부 비용내역 기준, 필터 미적용)
   var _m25=(window.__LEDGER25&&window.__LEDGER25.mon)||(window.__M25&&window.__M25.krw)||[];
+  if(window._mixRegion && window.__LEDGER25){ _m25=new Array(12).fill(0); window.__LEDGER25.rows.forEach(function(r){ if(r[4]==='정부과제') return; var w=(r[3]||{})[window._mixRegion]; if(w) _m25[parseInt(r[0].slice(5,7))-1]+=r[1]*w; }); }
   var prevSpend=new Array(len).fill(0);
   _m25.forEach(function(v,i){var ix=isMonth?i:Math.floor(i/3);prevSpend[ix]+=v;});
   if(!_filterType){
@@ -12364,6 +12403,7 @@ function renderActivityTrendChart(tasks) {
 
     function rateColor(r){ return r>=90?'#c0392b':r>=70?'#c17f3a':r>=30?'#2a7c2a':'#8a8278'; }
   }
+  try{ renderMixHeader(); }catch(_e){}
 }
 
 
