@@ -2903,6 +2903,23 @@ function renderKPICards(s) {
     </article>`).join("");
 }
 
+// ── Choice Kit 설문(p9 설문 인사이트) · 2026-11-30 기준 ──
+var CK_SURVEY_P9 = {
+  steerstar: 1088, target: 1200, rate: 90.7, goalMet: 3,
+  partners: [
+    {n:'SERI Expo (태국)', v:604, t:200, note:'방문객 설문'},
+    {n:'REFATRIX (멕시코)', v:224, t:200, note:'RUJAC 전시회 + 추가'},
+    {n:'Lordco (캐나다)', v:206, t:200, note:'매장·영업 직원'},
+    {n:'Bauten (카자흐스탄)', v:41, t:200, note:'테크세미나 참석자'},
+    {n:'Retems (아제르바이잔)', v:0, t:200, note:'11월 세미나'},
+    {n:'Brabham (브라질)', v:0, t:200, note:'일정 미정'}
+  ],
+  kailos: 13,
+  superRepuestos: 62, pluscar: 76
+};
+CK_SURVEY_P9.nonSteerstar = CK_SURVEY_P9.superRepuestos + CK_SURVEY_P9.pluscar;
+CK_SURVEY_P9.total = CK_SURVEY_P9.steerstar + CK_SURVEY_P9.nonSteerstar;
+
 function computeMarketingLeads() {
   // 채널 문의 (CTR WebLead)
   const channelTotal = state.webLead.total || 0;
@@ -3425,14 +3442,14 @@ function renderSummary(s) {
   var _o2oLatestKey = _o2oKeys.length ? _o2oKeys[_o2oKeys.length-1] : thisKey;
   var _thisO2o    = ml.o2oMonthly[_o2oLatestKey] || 0;
   var _thisSurvey = (ml.surveyMonthly||{})[thisKey] || 0;
-  var _totLead    = ml.totalCh + ml.totalO2o + (ml.totalSurvey||0);
+  var _totLead    = ml.totalCh + ml.totalO2o + (ml.totalSurvey||0) + CK_SURVEY_P9.total;
   h += '<div style="background:#f5f2ed;border-radius:6px;padding:7px 10px">';
   h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">';
   h += '<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#8a8278">Marketing Lead</div>';
   h += '<button onclick="showMktLeadDetail()" style="font-size:9px;background:#f0ede6;border:1px solid #dedad2;border-radius:3px;padding:2px 7px;color:#6b6259;cursor:pointer">통합 분석 →</button>';
   h += '</div>';
   // ── O2O + Survey 통합 카드 변수 계산 ──
-  var _ckSurveyTotal = 62 + 47;
+  var _ckSurveyTotal = CK_SURVEY_P9.total;
   var _combinedSurvey = (ml.totalSurvey||0) + _ckSurveyTotal;
   var _o2oPlusSurvey = (ml.totalO2o||0) + _combinedSurvey;
   var _surveyMeta2=(function(){try{var d=JSON.parse(localStorage.getItem('survey_lead_data')||'{}');return {countries:d.countries||0,groups:d.groups||0};}catch(e){return {countries:0,groups:0};}})();
@@ -3488,8 +3505,7 @@ function renderSummary(s) {
   h += '</div>';
   h += '<div style="font-size:14px;font-weight:800;color:#3a4a8a;line-height:1">' + fmtNum(_combinedSurvey) + '</div>';
   h += '<div style="font-size:8px;color:#8a8278;margin-top:2px">';
-  if(_surveyMeta2.countries>0) h += _surveyMeta2.countries+'개국';
-  else h += 'CN+CK';
+  h += 'CK ' + fmtNum(CK_SURVEY_P9.total) + ' · CN ' + fmtNum(ml.totalSurvey||0);
   h += '</div>';
   h += '</div>';
 
@@ -3592,14 +3608,14 @@ function renderSummary(s) {
   }
 
   // 4-2. SteerStar 미션 달성도 요약 카드
-  // 종합 달성률: (오더 100cap + 설문 81.8%) / 2 = 90.9% · 출처 choicekit p7 sec-rpt-steerstar (11월 기준)
+  // 종합 달성률: (오더 100cap + 설문 90.7%) / 2 = 95.3% · 출처 choicekit p7 sec-rpt-steerstar (11월 기준)
   h += '<div style="background:linear-gradient(135deg,#f9f6f0,#f0ede5);border:1px solid #d8d3c8;border-radius:8px;padding:10px 12px">';
   // 헤더: 타이틀 + 종합 달성률 + 링크
   h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">';
   h += '<div style="display:flex;align-items:center;gap:8px">';
   h += '<div style="font-size:9px;font-weight:700;color:#6b5a3a;text-transform:uppercase;letter-spacing:.06em">⭐ SteerStar 미션 · 11월 기준</div>';
   h += '<div style="display:flex;align-items:baseline;gap:3px;background:#fff;border:1.5px solid #c8b060;border-radius:5px;padding:2px 8px">';
-  h += '<span style="font-size:16px;font-weight:900;color:#8a6010;line-height:1">90.9%</span>';
+  h += '<span style="font-size:16px;font-weight:900;color:#8a6010;line-height:1">95.3%</span>';
   h += '<span style="font-size:8px;font-weight:700;color:#a07820">종합</span>';
   h += '</div>';
   h += '</div>';
@@ -3607,18 +3623,18 @@ function renderSummary(s) {
   h += '</div>';
   // 종합 진행바
   h += '<div style="height:5px;background:#ede8df;border-radius:999px;overflow:hidden;margin-bottom:7px">';
-  h += '<div style="height:100%;width:90.9%;background:linear-gradient(90deg,#c8a040,#e8c060);border-radius:999px"></div>';
+  h += '<div style="height:100%;width:95.3%;background:linear-gradient(90deg,#c8a040,#e8c060);border-radius:999px"></div>';
   h += '</div>';
   // 2컬럼: 오더 / 설문
   h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
-  // 오더 미션 · $1.54M / $1.18M = 130.8% · 5/7곳 완료
+  // 오더 미션 · $1.63M / $1.18M = 138.4% · 5/7곳 완료
   h += '<div style="background:#fff;border-radius:6px;padding:7px 9px;border:1px solid #d4e8d4">';
   h += '<div style="font-size:8px;font-weight:700;color:#5c6b4a;margin-bottom:3px">🛒 오더 미션</div>';
   h += '<div style="display:flex;align-items:baseline;gap:4px">';
-  h += '<span style="font-size:19px;font-weight:800;color:#2a7c2a;line-height:1">130.8%</span>';
+  h += '<span style="font-size:19px;font-weight:800;color:#2a7c2a;line-height:1">138.4%</span>';
   h += '<span style="font-size:10px;color:#2a7c2a;font-weight:700">초과 ✓</span>';
   h += '</div>';
-  h += '<div style="font-size:9px;color:#5c6b4a;margin-top:1px">$1.54M / $1.18M 목표 · 5/7곳 완료</div>';
+  h += '<div style="font-size:9px;color:#5c6b4a;margin-top:1px">$1.63M / $1.18M 목표 · 5/7곳 완료</div>';
   h += '<div style="height:4px;background:#e0f0e0;border-radius:999px;overflow:hidden;margin-top:4px">';
   h += '<div style="height:100%;width:100%;background:#2a7c2a;border-radius:999px"></div></div>';
   h += '</div>';
@@ -3626,14 +3642,52 @@ function renderSummary(s) {
   h += '<div style="background:#fff;border-radius:6px;padding:7px 9px;border:1px solid #e8d8b0">';
   h += '<div style="font-size:8px;font-weight:700;color:#7a6010;margin-bottom:3px">📋 설문 미션</div>';
   h += '<div style="display:flex;align-items:baseline;gap:4px">';
-  h += '<span style="font-size:19px;font-weight:800;color:#b8962e;line-height:1">81.8%</span>';
+  h += '<span style="font-size:19px;font-weight:800;color:#b8962e;line-height:1">90.7%</span>';
   h += '<span style="font-size:10px;color:#8a8278">진행중</span>';
   h += '</div>';
-  h += '<div style="font-size:9px;color:#7a6010;margin-top:1px">981 / 1,200명 · 달성 2곳</div>';
+  h += '<div style="font-size:9px;color:#7a6010;margin-top:1px">1,088 / 1,200명 · 달성 3곳</div>';
   h += '<div style="height:4px;background:#f5eacc;border-radius:999px;overflow:hidden;margin-top:3px">';
-  h += '<div style="height:100%;width:81.8%;background:#b8962e;border-radius:999px"></div></div>';
+  h += '<div style="height:100%;width:90.7%;background:#b8962e;border-radius:999px"></div></div>';
   h += '</div>';
   h += '</div></div>';
+
+  // 4-3. Survey 현황 카드 · 출처 choicekit p9 설문 인사이트 (2026-11-30 기준)
+  (function(){
+    var C = CK_SURVEY_P9;
+    var url = 'https://masterteamply-stack.github.io/choicekit-dashboard/promo_dashboard_v10_6.html#p9';
+    var bars = C.partners.map(function(x){
+      var pct = x.t>0 ? Math.round(x.v/x.t*100) : 0;
+      var col = pct>=100 ? '#2a7c2a' : pct>0 ? '#b8962e' : '#c8c2b8';
+      return '<div style="display:grid;grid-template-columns:118px 1fr 74px;align-items:center;gap:6px;font-size:9px;color:#5a5048;margin-bottom:3px">'
+        + '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="'+x.note+'">'+x.n+'</span>'
+        + '<div style="height:5px;background:#ece8df;border-radius:999px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,pct)+'%;background:'+col+';border-radius:999px"></div></div>'
+        + '<span style="text-align:right;font-weight:700;color:'+col+'">'+x.v.toLocaleString()+' · '+pct+'%</span></div>';
+    }).join('');
+    var ins = [
+      ['SERI Expo 604건', '발주 계획 80% · 행사 후 인식 개선 94% · 가격 프로모션 효과 1위 81%'],
+      ['Lordco 206건', 'CTR 추천 의향 「매우 그렇다」 64% · 추천 장벽 1위 낮은 브랜드 인지도 76%'],
+      ['REFATRIX 224건', '사전 미인지 64% · 소개 후 구매·추천 가능성 80%'],
+      ['Bauten 41건', '제품 신뢰 88% · 희망 교육 1위 정품·위조품 구분 62%'],
+      ['PLUSCAR 76건', 'End-User 재구매 의향 매우 높음 92% · 어려움 1위 재고 77% · 직원 92%가 재고 지목'],
+      ['Super Repuestos 62건', '보증 선호 79% · 가격보다 보증·교육·커버리지 중시']
+    ].map(function(r){
+      return '<div style="font-size:9px;color:#5a5048;line-height:1.45;margin-bottom:2px"><b style="color:#3a4a8a">'+r[0]+'</b> · '+r[1]+'</div>';
+    }).join('');
+    h += '<div style="background:#f4f5fb;border:1px solid #d5d9ee;border-radius:8px;padding:10px 12px;margin-top:8px">';
+    h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">';
+    h += '<div style="display:flex;align-items:center;gap:8px"><div style="font-size:9px;font-weight:700;color:#3a4a8a;text-transform:uppercase;letter-spacing:.06em">📋 Survey 현황 · 11월 기준</div>';
+    h += '<div style="background:#fff;border:1.5px solid #b0b8e0;border-radius:5px;padding:2px 8px"><span style="font-size:16px;font-weight:900;color:#3a4a8a;line-height:1">'+C.total.toLocaleString()+'</span><span style="font-size:8px;font-weight:700;color:#5a6aaa"> 건</span></div></div>';
+    h += '<a href="'+url+'" target="_blank" style="font-size:9px;background:#dde0f5;border:1px solid #b0b8e0;border-radius:3px;padding:1px 6px;color:#3a4a8a;text-decoration:none">p9 설문 인사이트 ↗</a>';
+    h += '</div>';
+    h += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px">';
+    h += '<div style="background:#fff;border-radius:6px;padding:6px 8px"><div style="font-size:8px;color:#8a8278;font-weight:700">SteerStar 설문</div><div style="font-size:15px;font-weight:800;color:#b8962e;line-height:1.1">'+C.steerstar.toLocaleString()+' / '+C.target.toLocaleString()+'</div><div style="font-size:8px;color:#8a8278">달성 '+C.rate+'% · 3곳 목표 달성 (Kailos 전환 전 '+C.kailos+'건 포함)</div></div>';
+    h += '<div style="background:#fff;border-radius:6px;padding:6px 8px"><div style="font-size:8px;color:#8a8278;font-weight:700">SteerStar 외 (LATAM)</div><div style="font-size:15px;font-weight:800;color:#3a4a8a;line-height:1.1">'+C.nonSteerstar+'건</div><div style="font-size:8px;color:#8a8278">PLUSCAR '+C.pluscar+' · Super Repuestos '+C.superRepuestos+'</div></div>';
+    h += '<div style="background:#fff;border-radius:6px;padding:6px 8px"><div style="font-size:8px;color:#8a8278;font-weight:700">중국차 시장 설문(별도)</div><div style="font-size:15px;font-weight:800;color:#5a5048;line-height:1.1">'+fmtNum((computeMarketingLeads().totalSurvey)||0)+'건</div><div style="font-size:8px;color:#8a8278">Marketing Lead 합산에 포함</div></div>';
+    h += '</div>';
+    h += '<div style="font-size:8px;font-weight:700;color:#6b6259;margin-bottom:3px">SteerStar 파트너별 설문 참여 (목표 200건)</div>' + bars;
+    h += '<div style="font-size:8px;font-weight:700;color:#6b6259;margin:7px 0 3px">핵심 인사이트</div>' + ins;
+    h += '</div>';
+  })();
 
   // 5. 완료율 · 지연 · ROI
   h += '<div style="font-size:11px;color:#6b6259;line-height:1.8;padding-top:2px">';
@@ -7417,7 +7471,7 @@ function renderKpiGauge(kpi, taskList) {
   if(kpi.kpi_key==='B2D-04') {
     var _ml=computeMarketingLeads();
     var _o2oOnly=_ml.totalO2o||0;
-    var _ckSv04=62+47; // CK 프로모 고정값
+    var _ckSv04=CK_SURVEY_P9.total; // p9 설문 합계(SteerStar + LATAM)
     var _svTotal04=(ml_totalSurvey=_ml.totalSurvey||0)+_ckSv04;
     var _o2oTotal=_o2oOnly+_svTotal04; // O2O + Survey 합산
     var _annT=parseN(kpi.q4_target)||5537;
@@ -7564,15 +7618,15 @@ function renderKpiGauge(kpi, taskList) {
   // ── 특별 처리: SteerStar 리포지셔닝 KPI → 오더+설문 종합 달성률 표시 ──
   var _SS_KPI_ID = '4c8d6d94-28eb-497a-86b2-5beee82e72fc';
   if(kpi.id === _SS_KPI_ID) {
-    // 오더 미션: $1.54M / $1.18M = 130.8% → 100 cap
-    var _ssOrderRate  = 130.8;
+    // 오더 미션: $1.63M / $1.18M = 138.4% → 100 cap
+    var _ssOrderRate  = 138.4;
     var _ssOrderCap   = 100;
-    // 설문 미션: 981 / 1,200명 = 81.8%
-    var _ssSurveyRate = 81.8;
-    var _ssSurveyCount = 981;
+    // 설문 미션: 1,088 / 1,200명 = 90.7%
+    var _ssSurveyRate = 90.7;
+    var _ssSurveyCount = 1088;
     var _ssSurveyTarget = 1200;
-    // 종합: (100 + 81.8) / 2 = 90.9%
-    var _ssCombined   = Math.round((_ssOrderCap + _ssSurveyRate) / 2 * 10) / 10; // 90.9
+    // 종합: (100 + 90.7) / 2 = 95.3%
+    var _ssCombined   = Math.round((_ssOrderCap + _ssSurveyRate) / 2 * 10) / 10; // 95.3
     var _ssCombinedDisp = _ssCombined % 1 === 0 ? _ssCombined : _ssCombined.toFixed(1);
     var _ssColor = _ssCombined >= 80 ? '#5c8a3a' : _ssCombined >= 60 ? '#b8962e' : '#c04a30';
     var _ssBw = Math.min(100, _ssCombined);
@@ -7593,7 +7647,7 @@ function renderKpiGauge(kpi, taskList) {
       +       '<span style="font-size:14px;font-weight:900;color:#2a7c2a;line-height:1">'+_ssOrderRate+'%</span>'
       +       '<span style="font-size:8px;color:#2a7c2a;font-weight:700">초과 ✓</span>'
       +     '</div>'
-      +     '<div style="font-size:8px;color:#8a8278;margin-top:1px">$1.54M / $1.18M 목표</div>'
+      +     '<div style="font-size:8px;color:#8a8278;margin-top:1px">$1.63M / $1.18M 목표</div>'
       +   '</div>'
       // 설문
       +   '<div style="background:#fffbf0;border:1px solid #e8d8a0;border-radius:4px;padding:4px 6px">'
@@ -8313,17 +8367,17 @@ function openKpiDetail(kpiId) {
       var _k = (built.kpi2.kpi_key||'').toLowerCase();
       var _isSteer = _t.indexOf('steerstar')>=0 || _t.indexOf('스티어스타')>=0 || _t.indexOf('앰배서더')>=0 || _k.indexOf('ss-')>=0 || _t.indexOf('ambassador')>=0 || _t.indexOf('steer')>=0 || _k.indexOf('steer')>=0;
       if(!_isSteer) return '';
-      // 오더 미션 데이터 · $1.54M / $1.18M = 130.8% · p7 11월 기준
-      var _orderRate = 130.8;
+      // 오더 미션 데이터 · $1.63M / $1.18M = 138.4% · p7 11월 기준
+      var _orderRate = 138.4;
       var _orderColor = '#2a7c2a';
       // 설문 미션 데이터
-      var _surveyCount = 981;
+      var _surveyCount = 1088;
       var _surveyTarget = 1200;
-      var _surveyRate = 81.8;
-      var _surveyGoalMet = 2;
+      var _surveyRate = 90.7;
+      var _surveyGoalMet = 3;
       var _surveyColor = '#b8962e';
       // 종합 진척률: 오더(100% 기준 초과달성 = 100 cap) + 설문 단순 평균
-      // 130.8% → 100 cap, 설문 81.8% → (100+81.8)/2 = 90.9%
+      // 138.4% → 100 cap, 설문 90.7% → (100+90.7)/2 = 95.3%
       var _combined = Math.round(((_orderRate > 100 ? 100 : _orderRate) / 2 + _surveyRate / 2) * 10) / 10;
       var _combinedColor = _combined >= 80 ? '#2a7c2a' : _combined >= 60 ? '#b8962e' : '#c04a3a';
       var _ckUrl = 'https://masterteamply-stack.github.io/choicekit-dashboard/promo_dashboard_v10_6.html#p6';
@@ -8365,7 +8419,7 @@ function openKpiDetail(kpiId) {
         + '<div style="font-size:30px;font-weight:900;color:'+_orderColor+';line-height:1">'+_orderRate+'%</div>'
         + '<div style="font-size:12px;font-weight:700;color:'+_orderColor+'">달성 ✓</div>'
         + '</div>'
-        + '<div style="font-size:11px;color:#5c6b4a;margin-bottom:8px">$1.54M / $1.18M 목표 · 7개사 중 5곳 완료</div>'
+        + '<div style="font-size:11px;color:#5c6b4a;margin-bottom:8px">$1.63M / $1.18M 목표 · 7개사 중 5곳 완료</div>'
         + '<div style="height:6px;background:#e0f0e0;border-radius:999px;overflow:hidden">'
         + '<div style="height:100%;width:100%;background:'+_orderColor+';border-radius:999px"></div>'
         + '</div>'
@@ -8806,7 +8860,7 @@ function renderTop7KPI(kpis, tasks) {
     if(kpi.kpi_key === 'B2D-04') {
       try {
         const _ml04 = computeMarketingLeads();
-        const _ck04 = 62 + 47; // CK 프로모 고정값
+        const _ck04 = CK_SURVEY_P9.total; // p9 설문 합계
         const _sv04 = (_ml04.totalSurvey || 0) + _ck04;
         const _combined04 = (_ml04.totalO2o || 0) + _sv04;
         const _o2oTgt = _pN(kpi.q4_target) || 5537;
