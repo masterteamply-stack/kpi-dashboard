@@ -3702,8 +3702,11 @@ function renderSummary(s) {
     h += '<div style="background:#fff;border-radius:6px;padding:6px 8px"><div style="font-size:8px;color:#8a8278;font-weight:700">SteerStar 외 (LATAM)</div><div style="font-size:15px;font-weight:800;color:#3a4a8a;line-height:1.1">'+C.nonSteerstar+'건</div><div style="font-size:8px;color:#8a8278">PLUSCAR '+C.pluscar+' · Super Repuestos '+C.superRepuestos+'</div></div>';
     h += '<div style="background:#fff;border-radius:6px;padding:6px 8px"><div style="font-size:8px;color:#8a8278;font-weight:700">중국차 시장 설문(별도)</div><div style="font-size:15px;font-weight:800;color:#5a5048;line-height:1.1">'+fmtNum((computeMarketingLeads().totalSurvey)||0)+'건</div><div style="font-size:8px;color:#8a8278">Marketing Lead 합산에 포함</div></div>';
     h += '</div>';
-    h += '<div style="font-size:8px;font-weight:700;color:#6b6259;margin-bottom:3px">SteerStar 파트너별 설문 참여 (목표 200건)</div>' + bars;
+    h += '<details'+(window.__svyOpen?' open':'')+' ontoggle="window.__svyOpen=this.open">';
+    h += '<summary style="cursor:pointer;font-size:9px;font-weight:700;color:#3a4a8a;list-style:none;display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:6px;padding:5px 8px"><span>파트너별 설문 참여 · 핵심 인사이트 <span style="font-weight:500;color:#8a8278">(SteerStar 파트너 6곳 중 '+C.goalMet+'곳 목표 달성)</span></span><span style="color:#8a8278">▾ 펼치기</span></summary>';
+    h += '<div style="font-size:8px;font-weight:700;color:#6b6259;margin:8px 0 3px">SteerStar 파트너별 설문 참여 (목표 200건)</div>' + bars;
     h += '<div style="font-size:8px;font-weight:700;color:#6b6259;margin:7px 0 3px">핵심 인사이트</div>' + ins;
+    h += '</details>';
     h += '</div>';
   })();
 
