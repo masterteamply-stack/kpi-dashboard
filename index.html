@@ -2779,6 +2779,17 @@ function buildBuckets(tasks) {
   return b;
 }
 
+function computeKpiAchAvg(){
+  try{
+    var kl=state._lastKpis||[], tl=state._lastKpiTasks||state.tasks||[], rs=[];
+    kl.forEach(function(k){
+      var kt=tl.filter(function(t){return t.kpi_id===k.id;});
+      var p=calcKpiModalProgress(k,kt);
+      if(p && typeof p.avgProg==='number' && isFinite(p.avgProg)) rs.push(p.avgProg);
+    });
+    return rs.length?{avg:rs.reduce(function(a,b){return a+b;},0)/rs.length,n:rs.length}:null;
+  }catch(e){return null;}
+}
 // ── 7. Render ──────────────────────────────────────────────
 function renderKPICards(s) {
   // KPI 완료 반영: 완료된 KPI 하위 태스크는 완료로 간주(computeSummary에서 처리됨)
@@ -2860,8 +2871,8 @@ function renderKPICards(s) {
   const items=[
     { label:"전체 업무",   value:fmtNum(s.total),
       sub:`완료 ${fmtNum(s.done)}건 · KPI ${fmtNum(s.kpiTotal||0)}개`,      icon:"📋" },
-    { label:"완료율",      value:fmtPct(s.compRate),
-      sub:_kpiProgStr,   icon:"✅" },
+    { label:"완료율 · 달성률", value:(function(){ var a=computeKpiAchAvg(); return fmtPct(s.compRate)+(a?' <span style="font-size:.62em;font-weight:700;color:#b8962e;white-space:nowrap">· 달성 '+Math.round(a.avg)+'%</span>':''); })(),
+      sub:_kpiProgStr+(function(){ var a=computeKpiAchAvg(); return a?' · 달성률은 KPI '+a.n+'개 평균':''; })(),   icon:"✅" },
 
     { label:"Marketing Lead", value: (function(){
         var _ml = computeMarketingLeads();
@@ -3699,6 +3710,7 @@ function renderSummary(s) {
   // 5. 완료율 · 지연 · ROI
   h += '<div style="font-size:11px;color:#6b6259;line-height:1.8;padding-top:2px">';
   h += '완료율 <strong style="color:var(--green)">' + fmtPct(s.compRate) + '</strong>';
+  (function(){ var a=computeKpiAchAvg(); if(a) h += ' · 달성률 <strong style="color:#b8962e">' + Math.round(a.avg) + '%</strong>'; })();
   h += ' · 지연 <strong style="color:var(--red)">' + s.delayed + '건</strong>';
   h += ' · ROMI <strong style="color:var(--primary)">' + fmtPct(s.roi) + '</strong>';
   h += '</div>';
