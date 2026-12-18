@@ -2871,7 +2871,7 @@ function renderKPICards(s) {
   const items=[
     { label:"전체 업무",   value:fmtNum(s.total),
       sub:`완료 ${fmtNum(s.done)}건 · KPI ${fmtNum(s.kpiTotal||0)}개`,      icon:"📋" },
-    { label:"완료율 · 달성률", value:(function(){ var a=computeKpiAchAvg(); return fmtPct(s.compRate)+(a?' <span style="font-size:.62em;font-weight:700;color:#b8962e;white-space:nowrap">· 달성 '+Math.round(a.avg)+'%</span>':''); })(),
+    { label:"완료율 · 달성률", value:(function(){ var a=computeKpiAchAvg(); return fmtPct(s.compRate)+(a?' · 달성 '+Math.round(a.avg)+'%':''); })(),
       sub:_kpiProgStr+(function(){ var a=computeKpiAchAvg(); return a?' · 달성률은 KPI '+a.n+'개 평균':''; })(),   icon:"✅" },
 
     { label:"Marketing Lead", value: (function(){
